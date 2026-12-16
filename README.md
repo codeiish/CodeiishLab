@@ -201,23 +201,4 @@ Contributions are what make the open source community an amazing place to learn,
 4. Push to the branch (`git push origin feature/AwesomeFeature`)
 5. Open a Pull Request
 
----
 
-## 👤 Owner
-
-**Ayush** — Built this with ❤️
-
-- 🐙 GitHub: [user-synax](https://github.com/user-synax)
-- 🌐 Portfolio: [codingo.synax.me](https://synax.me)
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
----
-
-<p align="center">
-  Made with ❤️ by <b>Ayush</b> · <a href="https://github.com/user-synax/codingo">View on GitHub</a>
-</p>
