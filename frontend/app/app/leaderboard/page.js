@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { API_BASE } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth";
 import { UserAvatar } from "@/components/app/UserAvatar";
+import { LeagueCard } from "@/components/leaderboard/LeagueCard";
 import {
   Trophy,
   Crown,
@@ -17,7 +18,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Leaderboard — Codingo",
+  title: "Leaderboard — CodeiishLabs",
   robots: { index: false, follow: false },
 };
 
@@ -179,6 +180,8 @@ export default async function LeaderboardPage({ searchParams }) {
           </p>
         </div>
       </header>
+
+      <LeagueCard />
 
       {/* Your rank — minimal card */}
       {me && meRank > 0 ? (

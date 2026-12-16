@@ -1,4 +1,4 @@
-/* Features section — three pillars of Codingo: bite-sized lessons,
+/* Features section — three pillars of CodeiishLabs: bite-sized lessons,
    in-browser code execution, and gamification. Server component.
    Two-column text-left / illustration-right from md, stacked mobile.
    Section headline uses feather 48px Eager Green per design.md. */
@@ -8,10 +8,10 @@ export function Features() {
     {
       icon: (
         <svg width="48" height="48" viewBox="0 0 48 48" fill="none" role="img" aria-hidden="true">
-          <rect x="4" y="8" width="40" height="32" rx="8" fill="#d7ffb8" stroke="#58cc02" strokeWidth="2" />
-          <path d="M18 20l-6 4 6 4" stroke="#58cc02" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M30 20l6 4-6 4" stroke="#58cc02" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <line x1="24" y1="16" x2="24" y2="32" stroke="#58cc02" strokeWidth="2.5" strokeLinecap="round" />
+          <rect x="4" y="8" width="40" height="32" rx="8" fill="#3a1a08" stroke="#ff6a00" strokeWidth="2" />
+          <path d="M18 20l-6 4 6 4" stroke="#ff6a00" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M30 20l6 4-6 4" stroke="#ff6a00" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="24" y1="16" x2="24" y2="32" stroke="#ff6a00" strokeWidth="2.5" strokeLinecap="round" />
         </svg>
       ),
       title: "Bite-sized lessons",
@@ -21,9 +21,9 @@ export function Features() {
     {
       icon: (
         <svg width="48" height="48" viewBox="0 0 48 48" fill="none" role="img" aria-hidden="true">
-          <rect x="6" y="6" width="36" height="36" rx="8" fill="#bbe7fc" stroke="#1cb0f6" strokeWidth="2" />
-          <path d="M16 18h4v4h-4zM28 18h4v4h-4zM22 28h4v4h-4z" fill="#1cb0f6" />
-          <rect x="16" y="26" width="16" height="2" rx="1" fill="#1cb0f6" />
+          <rect x="6" y="6" width="36" height="36" rx="8" fill="#2b1708" stroke="#ffb347" strokeWidth="2" />
+          <path d="M16 18h4v4h-4zM28 18h4v4h-4zM22 28h4v4h-4z" fill="#ffb347" />
+          <rect x="16" y="26" width="16" height="2" rx="1" fill="#ffb347" />
         </svg>
       ),
       title: "Real code, in your browser",
@@ -33,9 +33,9 @@ export function Features() {
     {
       icon: (
         <svg width="48" height="48" viewBox="0 0 48 48" fill="none" role="img" aria-hidden="true">
-          <circle cx="24" cy="24" r="18" fill="#d7ffb8" stroke="#58cc02" strokeWidth="2" />
-          <path d="M24 14v10l7 5" stroke="#58cc02" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="24" cy="24" r="3" fill="#58cc02" />
+          <circle cx="24" cy="24" r="18" fill="#3a1a08" stroke="#ff6a00" strokeWidth="2" />
+          <path d="M24 14v10l7 5" stroke="#ff6a00" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="24" cy="24" r="3" fill="#ff6a00" />
         </svg>
       ),
       title: "Earn XP & keep streaks",

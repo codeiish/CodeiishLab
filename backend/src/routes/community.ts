@@ -119,7 +119,7 @@ function serializeReply(r: any, authors: Map<string, AuthorInfo>, viewerId?: str
     viewerUpvoted: viewerId ? ((r.upvotedBy ?? []).map(String).includes(viewerId) ?? false) : false,
     author: {
       id: String(r.authorId),
-      username: r.isAi ? "Codingo AI" : (author?.username ?? "learner"),
+      username: r.isAi ? "CodeiishLabs AI" : (author?.username ?? "learner"),
       avatar: author?.avatar ?? null,
     },
     createdAt: r.createdAt,

@@ -2,17 +2,23 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/BrandLogo";
 import { MobileMenu } from "@/components/landing/MobileMenu";
+import { LanguageToggle } from "@/components/i18n/LanguageToggle";
+import { getServerLocale } from "@/lib/i18n/getServerLocale";
+import { translate } from "@/lib/i18n/translations";
 
 /* Sticky landing navbar (server component). Interactive bits live
    in MobileMenu, the only client component on the landing page. */
 
-export const NAV_LINKS = [
-  { label: "Docs", href: "/docs" },
-  { label: "Learn", href: "#learn" },
-  { label: "Community", href: "#community" },
-];
+export async function Navbar() {
+  const locale = await getServerLocale();
+  const t = (key) => translate(locale, key);
 
-export function Navbar() {
+  const NAV_LINKS = [
+    { label: t("nav.docs"), href: "/docs" },
+    { label: t("nav.learn"), href: "#learn" },
+    { label: t("nav.community"), href: "#community" },
+  ];
+
   return (
     <header className="sticky top-0 z-40 border-b border-faded-gray bg-paper-white">
       <div className="mx-auto flex h-[64px] w-full max-w-[1200px] items-center justify-between px-4 sm:px-6">
@@ -29,11 +35,12 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
+          <LanguageToggle />
           <Button variant="outline" size="sm" href="/login">
-            Log in
+            {t("nav.login")}
           </Button>
           <Button variant="primary" size="sm" href="/signup">
-            Get started
+            {t("nav.getStarted")}
           </Button>
         </nav>
 

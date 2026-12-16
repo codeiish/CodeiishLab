@@ -1,6 +1,6 @@
 # Product Requirements Document
 
-**Project Name:** Codingo
+**Project Name:** CodeiishLabs
 **Domain:** codingo.synax.me
 **Version:** 1.0 (Draft)
 **Owner:** Ayush
@@ -199,4 +199,4 @@ Each exercise gives instant right/wrong feedback, a short explanation, and a hin
 - Which language for the MVP: Python or JavaScript?
 - Which LLM provider and model for the AI helper?
 - Should shared solutions be visible before or only after a learner completes the exercise?
-- Branding: the name Codingo is also used by existing coding-education apps; decide whether this matters if the app is ever published on app stores.
+- Branding: the name CodeiishLabs is also used by existing coding-education apps; decide whether this matters if the app is ever published on app stores.

@@ -5,6 +5,7 @@ import { useMemo, useState, useEffect } from "react";
 import { getXpProgress } from "@/lib/level";
 import { ArrowRight, BookOpenCheck, Flame, MessagesSquare, Play, Trophy, Zap } from "lucide-react";
 import { useProgressStore } from "@/stores/progressStore";
+import { PollCard } from "@/components/app/PollCard";
 import { ProgressSyncBadge } from "@/components/progress/ProgressHydrator";
 
 function sameDay(a, b) {
@@ -196,6 +197,8 @@ export function DashboardClient({ user: initialUser, courses, initialProgress })
           <p className="mt-3 text-center font-codingo-sans text-[12px] font-medium text-pencil-gray">{week[6].count > 0 ? "Today's lesson is done — streak safe." : "Finish a lesson today to light up the last bar."}</p>
         </div>
       </div>
+
+      <PollCard />
 
       <div className="mt-4 rounded-[16px] border-2 border-faded-gray bg-paper-white p-5 sm:p-6">
         <div className="flex items-center justify-between">

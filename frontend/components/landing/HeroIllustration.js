@@ -1,5 +1,5 @@
 /* TEMPORARY placeholder illustration for the hero.
-   TODO: swap with the final Codingo mascot/hero artwork.
+   TODO: swap with the final CodeiishLabs mascot/hero artwork.
    Original flat SVG (no third-party or Duolingo assets): a rounded
    code window with sticker-style 2px outlines. Secondary-palette
    shapes (orange/purple/pink/blue) live ONLY inside this artwork,
@@ -17,7 +17,7 @@ export function HeroIllustration({ className }) {
       <circle cx="70" cy="70" r="34" fill="#ff9600" />
       <circle cx="414" cy="92" r="22" fill="#ce82ff" />
       <rect x="392" y="300" width="52" height="52" rx="12" fill="#ff86d0" />
-      <path d="M52 300l22-38 22 38z" fill="#1cb0f6" />
+      <path d="M52 300l22-38 22 38z" fill="#ffb347" />
 
       {/* code window */}
       <rect
@@ -27,24 +27,24 @@ export function HeroIllustration({ className }) {
         height="240"
         rx="12"
         fill="#ffffff"
-        stroke="#000437"
+        stroke="#050505"
         strokeWidth="2"
       />
-      <line x1="96" y1="124" x2="384" y2="124" stroke="#000437" strokeWidth="2" />
-      <circle cx="120" cy="102" r="7" fill="#58cc02" />
-      <circle cx="142" cy="102" r="7" fill="#1cb0f6" />
+      <line x1="96" y1="124" x2="384" y2="124" stroke="#050505" strokeWidth="2" />
+      <circle cx="120" cy="102" r="7" fill="#ff6a00" />
+      <circle cx="142" cy="102" r="7" fill="#ffb347" />
       <circle cx="164" cy="102" r="7" fill="#afafaf" />
 
       {/* code lines */}
-      <rect x="120" y="148" width="120" height="14" rx="7" fill="#58cc02" />
+      <rect x="120" y="148" width="120" height="14" rx="7" fill="#ff6a00" />
       <rect x="120" y="174" width="200" height="14" rx="7" fill="#afafaf" />
-      <rect x="120" y="200" width="160" height="14" rx="7" fill="#1cb0f6" />
+      <rect x="120" y="200" width="160" height="14" rx="7" fill="#ffb347" />
       <rect x="140" y="226" width="180" height="14" rx="7" fill="#777777" />
-      <rect x="140" y="252" width="96" height="14" rx="7" fill="#a5ed6e" />
-      <rect x="120" y="278" width="140" height="14" rx="7" fill="#d7ffb8" />
+      <rect x="140" y="252" width="96" height="14" rx="7" fill="#ff9a3c" />
+      <rect x="120" y="278" width="140" height="14" rx="7" fill="#3a1a08" />
 
       {/* play badge */}
-      <circle cx="352" cy="296" r="40" fill="#58cc02" stroke="#000437" strokeWidth="2" />
+      <circle cx="352" cy="296" r="40" fill="#ff6a00" stroke="#050505" strokeWidth="2" />
       <path d="M342 274l32 22-32 22z" fill="#ffffff" />
     </svg>
   );

@@ -12,6 +12,9 @@ export type AuthedRequest = Request & {
     avatar?: string;
     xp: number;
     level: number;
+    isAdmin: boolean;
+    role: "learner" | "moderator" | "owner";
+    purchasedCourses: string[];
   };
 };
 
@@ -39,11 +42,28 @@ export async function requireAuth(
       avatar: user.avatar,
       xp: user.xp,
       level: user.level,
+      isAdmin: Boolean(user.isAdmin),
+      role: (user.role as "learner" | "moderator" | "owner") ?? "learner",
+      purchasedCourses: (user.purchasedCourses ?? []).map((id) => String(id)),
     };
     next();
   } catch {
     return res.status(401).json({ message: "Invalid or expired token." });
   }
+}
+
+export function requireAdmin(req: AuthedRequest, res: Response, next: NextFunction) {
+  if (!req.user?.isAdmin) {
+    return res.status(403).json({ message: "Admin access required." });
+  }
+  next();
+}
+
+export function requireOwner(req: AuthedRequest, res: Response, next: NextFunction) {
+  if (req.user?.role !== "owner") {
+    return res.status(403).json({ message: "Owner access required." });
+  }
+  next();
 }
 
 export function optionalAuth(

@@ -10,7 +10,7 @@ import { LessonRunner } from "@/components/lesson/LessonRunner";
 export const metadata = {
   title: "Free demo lesson: What is Code?",
   description:
-    "Try a real Codingo lesson in your browser — multiple choice, fill-in-the-blank, predict the output, arranging blocks and writing code. No signup needed.",
+    "Try a real CodeiishLabs lesson in your browser — multiple choice, fill-in-the-blank, predict the output, arranging blocks and writing code. No signup needed.",
 };
 
 const lesson = {
@@ -59,9 +59,9 @@ const exercises = [
   {
     _id: "demo-5",
     type: "write_code",
-    prompt: "Print Hello Codingo",
-    content: { starterCode: 'console.log("___");', tests: [{ expected: "Hello Codingo" }] },
-    solution: { code: 'console.log("Hello Codingo");' },
+    prompt: "Print Hello CodeiishLabs",
+    content: { starterCode: 'console.log("___");', tests: [{ expected: "Hello CodeiishLabs" }] },
+    solution: { code: 'console.log("Hello CodeiishLabs");' },
     explanation: "Put the text inside console.log quotes.",
     hints: ["Use quotes."],
   },

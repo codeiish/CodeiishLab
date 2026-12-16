@@ -7,6 +7,7 @@ import { LessonCard } from "@/components/learn/LessonCard";
 import { useProgressStore } from "@/stores/progressStore";
 import { ProgressSyncBadge } from "@/components/progress/ProgressHydrator";
 import * as progressDb from "@/lib/progressDb";
+import { useLocale } from "@/lib/i18n/LocaleContext";
 
 const UNIT_COLORS = [
   { bg: "bg-eager-green", border: "border-eager-green", text: "text-paper-white", accent: "bg-storybook-green" },
@@ -22,6 +23,8 @@ const COURSE_META = {
   javascript: { mark: "JS", chip: "javascript", badge: "bg-charcoal", markColor: "text-[#f7df1e]", dot: "bg-[#f7df1e]", Icon: Code2, tile: "bg-[#f7df1e]", tileIcon: "text-charcoal" },
   ai: { mark: "AI", chip: "AI coding", badge: "bg-spark-blue", markColor: "text-paper-white", dot: "bg-spark-blue", Icon: Sparkles, tile: "bg-spark-blue", tileIcon: "text-paper-white" },
   python: { mark: "Py", chip: "python", badge: "bg-[#3776ab]", markColor: "text-[#ffd43b]", dot: "bg-[#ffd43b]", Icon: Terminal, tile: "bg-[#3776ab]", tileIcon: "text-paper-white" },
+  html: { mark: "HTML", chip: "html", badge: "bg-[#e34c26]", markColor: "text-paper-white", dot: "bg-paper-white", Icon: Code2, tile: "bg-[#e34c26]", tileIcon: "text-paper-white" },
+  css: { mark: "CSS", chip: "css", badge: "bg-[#264de4]", markColor: "text-paper-white", dot: "bg-paper-white", Icon: Layers, tile: "bg-[#264de4]", tileIcon: "text-paper-white" },
 };
 
 function courseMeta(course) {
@@ -55,7 +58,8 @@ function courseStats(course, progressMap) {
 
 /* Client shell — now with card grid per Unit (ladder removed).
    Keeps IDB-first progress + draft resume (Continue cards). */
-export function LearnPathClient({ courses, initialProgressMap, activeCourseId }) {
+export function LearnPathClient({ courses, initialProgressMap, activeCourseId, purchasedCourses = [], isAdmin = false }) {
+  const { t } = useLocale();
   const byLessonId = useProgressStore((s) => s.byLessonId);
   const hydratedFromCache = useProgressStore((s) => s.hydratedFromCache);
   const pendingCount = useProgressStore((s) => s.pendingCount);
@@ -121,7 +125,7 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
   if (!courses.length) {
     return (
       <div className="mx-auto w-full max-w-[720px]">
-        <h1 className="font-codingo-sans text-[28px] font-bold leading-[1.2] text-charcoal">Learn</h1>
+        <h1 className="font-codingo-sans text-[28px] font-bold leading-[1.2] text-charcoal">{t("learn.title")}</h1>
         <p className="mt-2 font-codingo-sans text-[15px] font-medium leading-[1.4] text-pencil-gray">
           No courses yet — run <code className="rounded bg-faded-gray/20 px-1 py-0.5 font-mono text-[13px]">bun src/seed/seed.ts --course js-from-zero</code> in backend to seed JS from Zero.
         </p>
@@ -132,6 +136,9 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
   const activeCourse = courses.find((c) => String(c._id) === String(activeCourseId ?? "")) ?? courses[0];
   const meta = courseMeta(activeCourse);
   const allLessons = activeCourse.units?.flatMap((u) => u.lessons ?? []) ?? [];
+  const freeLessons = activeCourse.freeLessons ?? 3;
+  const priceToman = activeCourse.priceToman ?? 2000000;
+  const coursePurchased = isAdmin || purchasedCourses.includes(String(activeCourse._id));
 
   const globalWithStatus = statusForLessons(allLessons, progressMap);
   const globalMap = new Map(globalWithStatus.map((x) => [String(x.lesson._id), x.status]));
@@ -142,7 +149,7 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
   const nextLesson = globalWithStatus.find((x) => x.status === "available")?.lesson ?? null;
   const nextHref = nextLesson ? `/app/learn/${String(nextLesson._id)}` : "/app/learn";
   const unitsCount = activeCourse.units?.length ?? 0;
-  const ctaLabel = completedCount === 0 ? "Start learning" : completedCount === totalCount ? "Review lessons" : "Continue learning";
+  const ctaLabel = completedCount === 0 ? t("learn.cta.start") : completedCount === totalCount ? t("learn.cta.review") : t("learn.cta.continue");
 
   const usingCache = mounted && hydratedFromCache && Object.keys(byLessonId).length > 0;
 
@@ -172,7 +179,7 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
                 <span className={`font-codingo-sans text-[24px] font-black leading-none sm:text-[26px] ${meta.markColor}`}>{meta.mark}</span>
               </div>
               <Link href="#courses" className="inline-flex items-center gap-1 rounded-full border-2 border-faded-gray bg-paper-white px-3 py-1.5 font-codingo-sans text-[12px] font-bold leading-none text-charcoal transition-colors hover:border-charcoal md:hidden">
-                Switch
+                {t("learn.switch")}
                 <ChevronDown className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
               </Link>
             </div>
@@ -184,10 +191,10 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
                   {meta.chip}
                 </span>
                 <span className="inline-flex items-center rounded-full border-2 border-faded-gray/40 bg-paper-white px-3 py-1 font-codingo-sans text-[11px] font-bold leading-none text-pencil-gray">
-                  {unitsCount} units · {totalCount} lessons
+                  {unitsCount} {t("learn.units")} · {totalCount} {t("learn.lessons")}
                 </span>
                 <span className="inline-flex items-center rounded-full bg-storybook-green px-3 py-1 font-codingo-sans text-[11px] font-black leading-none text-charcoal">
-                  {percent}% done
+                  {percent}% {t("learn.percentDone")}
                 </span>
               </div>
               <h1 className="mt-2.5 font-codingo-sans text-[26px] font-bold leading-[1.1] text-charcoal sm:text-[30px]">{activeCourse.title}</h1>
@@ -200,7 +207,7 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
               </div>
               {nextLesson ? (
                 <p className="mt-2 truncate font-codingo-sans text-[13px] font-medium text-pencil-gray">
-                  Up next: <span className="font-bold text-charcoal">{nextLesson.title}</span>
+                  {t("learn.upNext")} <span className="font-bold text-charcoal">{nextLesson.title}</span>
                 </p>
               ) : null}
             </div>
@@ -211,15 +218,15 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
                 {ctaLabel}
               </Link>
               <Link href="#courses" className="codingo-btn-outline hidden items-center justify-center gap-1.5 rounded-[12px] border-2 border-faded-gray bg-paper-white px-5 py-3 font-codingo-sans text-[13px] font-bold leading-none text-charcoal transition-colors hover:border-charcoal md:inline-flex">
-                Switch path
+                {t("learn.switchPath")}
                 <ChevronDown className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
               </Link>
-              <p className="hidden text-center font-codingo-sans text-[11px] font-medium leading-[1.3] text-pencil-gray md:block">{courses.length} paths · all open</p>
+              <p className="hidden text-center font-codingo-sans text-[11px] font-medium leading-[1.3] text-pencil-gray md:block">{courses.length} {t("learn.pathsOpen")}</p>
             </div>
           </div>
         </div>
         <div className="flex items-center justify-between gap-3 border-t-2 border-faded-gray/40 bg-storybook-green/30 px-5 py-2.5 sm:px-6">
-          <p className="font-codingo-sans text-[12px] font-bold uppercase leading-none tracking-[0.053em] text-pencil-gray">Your path</p>
+          <p className="font-codingo-sans text-[12px] font-bold uppercase leading-none tracking-[0.053em] text-pencil-gray">{t("learn.yourPath")}</p>
           <p className="truncate font-codingo-sans text-[12px] font-medium text-pencil-gray">Cards • {completedCount} of {totalCount} done</p>
         </div>
       </header>
@@ -229,12 +236,12 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
           <div>
             <p className="inline-flex items-center gap-1.5 rounded-full bg-storybook-green px-3 py-1 font-codingo-sans text-[11px] font-black uppercase leading-none tracking-[0.06em] text-charcoal">
               <Sparkles className="h-3.5 w-3.5 text-eager-green" strokeWidth={2.5} aria-hidden="true" />
-              Learning paths
+              {t("learn.learningPaths")}
             </p>
-            <h2 className="mt-2 font-feather text-[26px] font-black leading-[1.1] tracking-[-0.01em] text-charcoal sm:text-[30px]">Pick your path</h2>
-            <p className="mt-1 font-codingo-sans text-[14px] font-medium leading-[1.4] text-pencil-gray">Every path runs newbie to expert. All open — start anywhere.</p>
+            <h2 className="mt-2 font-feather text-[26px] font-black leading-[1.1] tracking-[-0.01em] text-charcoal sm:text-[30px]">{t("learn.pickPath")}</h2>
+            <p className="mt-1 font-codingo-sans text-[14px] font-medium leading-[1.4] text-pencil-gray">{t("learn.pickPathSubtitle")}</p>
           </div>
-          <p className="rounded-full border-2 border-faded-gray bg-paper-white px-3 py-1 font-codingo-sans text-[12px] font-bold leading-none text-pencil-gray">{courses.length} paths · all open</p>
+          <p className="rounded-full border-2 border-faded-gray bg-paper-white px-3 py-1 font-codingo-sans text-[12px] font-bold leading-none text-pencil-gray">{courses.length} {t("learn.pathsOpen")}</p>
         </div>
         <div className="mt-4 grid w-full grid-cols-1 gap-4 md:grid-cols-2">
           {courses.map((c, i) => {
@@ -242,7 +249,14 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
             const st = courseStats(c, progressMap);
             const active = String(c._id) === String(activeCourse._id);
             const units = c.units?.length ?? 0;
-            const state = st.percent === 100 ? "Completed" : i === 0 ? "Start here" : st.done > 0 ? "In progress" : "Next up";
+            const stateKey = st.percent === 100 ? "Completed" : i === 0 ? "Start here" : st.done > 0 ? "In progress" : "Next up";
+            const STATE_LABEL = {
+              Completed: t("learn.state.completed"),
+              "Start here": t("learn.state.startHere"),
+              "In progress": t("learn.state.inProgress"),
+              "Next up": t("learn.state.nextUp"),
+            };
+            const state = STATE_LABEL[stateKey];
             const TileIcon = m.Icon;
             return (
               <Link
@@ -269,7 +283,7 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <p className="font-codingo-sans text-[16px] font-black leading-[1.2] text-charcoal sm:text-[17px]">{c.title}</p>
-                    <span className={`rounded-full px-2 py-1 font-codingo-sans text-[10px] font-black uppercase leading-none tracking-[0.05em] ${STATE_PILL[state]}`}>{state}</span>
+                    <span className={`rounded-full px-2 py-1 font-codingo-sans text-[10px] font-black uppercase leading-none tracking-[0.05em] ${STATE_PILL[stateKey]}`}>{state}</span>
                   </div>
                   <p className="mt-1 line-clamp-2 font-codingo-sans text-[12px] font-medium leading-[1.45] text-pencil-gray sm:text-[13px]">{c.description}</p>
                   <p className="mt-1 font-codingo-sans text-[11px] font-bold text-pencil-gray sm:text-[12px]">{units} units · {st.total} lessons</p>
@@ -333,15 +347,17 @@ export function LearnPathClient({ courses, initialProgressMap, activeCourseId })
                 const draft = mounted ? draftMap[String(lesson._id)] : null;
                 // Don't show draft as Continue if already completed
                 const effectiveDraft = status === "completed" ? null : draft;
+                const paywalled = status !== "completed" && !coursePurchased && globalIdx >= freeLessons;
                 return (
                   <LessonCard
                     key={String(lesson._id)}
                     lesson={lesson}
-                    status={status}
+                    status={paywalled && status === "available" ? "paywalled" : status}
                     draft={effectiveDraft}
                     index={globalIdx}
                     totalInUnit={unitLessons.length}
                     unitTitle={unit.title}
+                    priceToman={priceToman}
                   />
                 );
               })}

@@ -22,7 +22,7 @@ export function FillBlank({ exercise, value, onChange, showResult }) {
       <h2 className="font-codingo-sans text-[19px] font-bold leading-[1.4] text-charcoal">{exercise.prompt}</h2>
 
       <div className="rounded-[12px] border-2 border-faded-gray bg-paper-white p-4">
-        <pre className="overflow-x-auto font-mono text-[14px] leading-[1.6] text-charcoal">
+        <pre dir="ltr" className="overflow-x-auto text-left font-mono text-[14px] leading-[1.6] text-charcoal">
           <code>
             {parts[0]}
             <span className="inline-flex min-w-[84px] items-center justify-center rounded-[8px] border-2 border-faded-gray bg-faded-gray/10 px-2 py-0.5 font-mono text-[14px] font-bold text-charcoal">

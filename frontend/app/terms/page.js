@@ -14,7 +14,7 @@ import LegalPage from "@/components/legal/LegalPage";
 export const metadata = {
   title: "Terms of Service",
   description:
-    "The rules for using Codingo — a free, community-driven place to learn programming.",
+    "The rules for using CodeiishLabs — a free, community-driven place to learn programming.",
   alternates: { canonical: "/terms" },
 };
 
@@ -22,10 +22,10 @@ const SECTIONS = [
   {
     id: "welcome",
     icon: BookOpen,
-    heading: "Welcome to Codingo",
+    heading: "Welcome to CodeiishLabs",
     paragraphs: [
-      "Codingo (codingo.synax.me) is a free, community-driven web app for learning programming through short, gamified lessons. It is a solo-built learning project run by Ayush — lessons, community threads, and an AI doubt helper, all free with no paywalls, hearts, or energy limits.",
-      "By creating an account or using Codingo, you agree to these terms. If you do not agree, please do not use the app.",
+      "CodeiishLabs is a free, community-driven web app for learning programming through short, gamified lessons — lessons, community threads, and an AI doubt helper, all free with no paywalls, hearts, or energy limits.",
+      "By creating an account or using CodeiishLabs, you agree to these terms. If you do not agree, please do not use the app.",
     ],
   },
   {
@@ -33,7 +33,7 @@ const SECTIONS = [
     icon: Users,
     heading: "Who can join",
     paragraphs: [
-      "You must be at least 13 years old to use Codingo. When you sign up, give accurate information and keep your password private — you are responsible for all activity under your account.",
+      "You must be at least 13 years old to use CodeiishLabs. When you sign up, give accurate information and keep your password private — you are responsible for all activity under your account.",
       "One account per person, so streaks, XP, and badges stay meaningful for everyone. If you sign in with Google, Google's own terms apply to that sign-in alongside these terms.",
     ],
   },
@@ -42,7 +42,7 @@ const SECTIONS = [
     icon: Heart,
     heading: "Free forever, fair use",
     paragraphs: [
-      "Codingo is free: no paywalls, no hearts, no energy limits. To keep it that way for everyone, fair use applies:",
+      "CodeiishLabs is free: no paywalls, no hearts, no energy limits. To keep it that way for everyone, fair use applies:",
     ],
     bullets: [
       "No automated scraping, bulk account creation, or attempts to overload the service.",
@@ -64,7 +64,7 @@ const SECTIONS = [
     icon: FileText,
     heading: "Lessons and your content",
     paragraphs: [
-      "Lessons and exercises are provided as-is for learning purposes. You keep ownership of what you post, but by posting threads or replies you grant Codingo permission to display and distribute that content inside the app.",
+      "Lessons and exercises are provided as-is for learning purposes. You keep ownership of what you post, but by posting threads or replies you grant CodeiishLabs permission to display and distribute that content inside the app.",
       "Respect other people's work: do not repost private or copyrighted material that is not yours, and do not copy lesson content to competing services in bulk.",
     ],
   },
@@ -97,7 +97,7 @@ const SECTIONS = [
     icon: Bell,
     heading: "Changes to these terms",
     paragraphs: [
-      "Codingo is growing, so these terms may be updated from time to time. The latest version always lives on this page with its update date — continued use after changes means you accept the new terms. Thanks for being part of this community learning project.",
+      "CodeiishLabs is growing, so these terms may be updated from time to time. The latest version always lives on this page with its update date — continued use after changes means you accept the new terms. Thanks for being part of this community learning project.",
     ],
   },
 ];
@@ -106,7 +106,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      intro="The short version: Codingo is free, the community is kind, and everyone plays fair. The details live below."
+      intro="The short version: CodeiishLabs is free, the community is kind, and everyone plays fair. The details live below."
       sections={SECTIONS}
       related={{ label: "Read the Privacy Policy", href: "/policy" }}
       cta={{

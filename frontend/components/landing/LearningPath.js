@@ -13,17 +13,17 @@ function PathIllustration() {
       className="h-auto w-full max-w-[440px]"
     >
       {/* vertical path line */}
-      <line x1="240" y1="40" x2="240" y2="360" stroke="#d7ffb8" strokeWidth="4" strokeLinecap="round" />
+      <line x1="240" y1="40" x2="240" y2="360" stroke="#3a1a08" strokeWidth="4" strokeLinecap="round" />
 
       {/* completed node */}
-      <circle cx="240" cy="80" r="32" fill="#58cc02" stroke="#000437" strokeWidth="2" />
+      <circle cx="240" cy="80" r="32" fill="#ff6a00" stroke="#050505" strokeWidth="2" />
       <path d="M228 80l8 8 16-16" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="290" y="85" fontFamily="sans-serif" fontSize="14" fontWeight="700" fill="#58cc02">Lesson 1 · Done</text>
+      <text x="290" y="85" fontFamily="sans-serif" fontSize="14" fontWeight="700" fill="#ff6a00">Lesson 1 · Done</text>
 
       {/* available node */}
-      <circle cx="240" cy="180" r="32" fill="#ffffff" stroke="#1cb0f6" strokeWidth="2" />
-      <text x="240" y="186" fontFamily="sans-serif" fontSize="24" textAnchor="middle" fill="#1cb0f6">▶</text>
-      <text x="290" y="185" fontFamily="sans-serif" fontSize="14" fontWeight="700" fill="#1cb0f6">Lesson 2</text>
+      <circle cx="240" cy="180" r="32" fill="#ffffff" stroke="#ffb347" strokeWidth="2" />
+      <text x="240" y="186" fontFamily="sans-serif" fontSize="24" textAnchor="middle" fill="#ffb347">▶</text>
+      <text x="290" y="185" fontFamily="sans-serif" fontSize="14" fontWeight="700" fill="#ffb347">Lesson 2</text>
 
       {/* locked node */}
       <circle cx="240" cy="280" r="32" fill="#f4f4f4" stroke="#afafaf" strokeWidth="2" />

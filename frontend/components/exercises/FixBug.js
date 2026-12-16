@@ -75,7 +75,7 @@ export function FixBug({ exercise, value, onChange, showResult, onChecked }) {
       {(output || runError) && (
         <div className="rounded-[12px] border-2 border-faded-gray bg-paper-white p-3">
           <p className="font-mono text-[12px] font-bold uppercase tracking-[0.04em] text-pencil-gray">Output</p>
-          <pre className="mt-1 max-h-[120px] overflow-auto whitespace-pre-wrap font-mono text-[13px] leading-[1.5] text-charcoal">
+          <pre dir="ltr" className="mt-1 max-h-[120px] overflow-auto whitespace-pre-wrap text-left font-mono text-[13px] leading-[1.5] text-charcoal">
             {runError ? <span className="text-destructive">{runError}</span> : output || "(no output)"}
           </pre>
         </div>

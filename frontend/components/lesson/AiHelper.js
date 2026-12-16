@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { Send, Sparkles } from "lucide-react";
 import { aiStatus, askAi } from "@/lib/api";
+import { useLocale } from "@/lib/i18n/LocaleContext";
 
 function describeWork(exercise, value) {
   if (value === undefined || value === null || value === "") return null;
@@ -28,6 +29,7 @@ function describeWork(exercise, value) {
 }
 
 export function AiHelper({ lesson, exercise, value }) {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState(null);
@@ -86,7 +88,7 @@ export function AiHelper({ lesson, exercise, value }) {
       >
         <span className="inline-flex items-center gap-2 font-codingo-sans text-[13px] font-bold text-spark-blue">
           <Sparkles className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-          Ask AI
+          {t("lesson.askAi")}
           {typeof remaining === "number" ? (
             <span className="rounded-full bg-[#e6f4ff] px-2 py-0.5 font-codingo-sans text-[11px] font-black leading-none text-spark-blue">
               {remaining} left
@@ -143,7 +145,7 @@ export function AiHelper({ lesson, exercise, value }) {
                 {answer.answer}
               </p>
               <p className="mt-1.5 font-codingo-sans text-[11px] font-bold text-pencil-gray">
-                Codingo AI{answer.cached ? " · instant answer" : ""} · {answer.remaining ?? remaining ?? "—"} left today
+                CodeiishLabs AI{answer.cached ? " · instant answer" : ""} · {answer.remaining ?? remaining ?? "—"} left today
               </p>
             </div>
           ) : null}

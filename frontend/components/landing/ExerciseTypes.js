@@ -7,9 +7,9 @@ export function ExerciseTypes() {
     {
       icon: (
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" role="img" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" fill="#d7ffb8" stroke="#58cc02" strokeWidth="2" />
-          <circle cx="14" cy="20" r="4" fill="#58cc02" />
-          <circle cx="26" cy="20" r="4" fill="#58cc02" />
+          <circle cx="20" cy="20" r="18" fill="#3a1a08" stroke="#ff6a00" strokeWidth="2" />
+          <circle cx="14" cy="20" r="4" fill="#ff6a00" />
+          <circle cx="26" cy="20" r="4" fill="#ff6a00" />
         </svg>
       ),
       title: "Multiple Choice",
@@ -17,9 +17,9 @@ export function ExerciseTypes() {
     {
       icon: (
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" role="img" aria-hidden="true">
-          <rect x="4" y="8" width="32" height="24" rx="6" fill="#bbe7fc" stroke="#1cb0f6" strokeWidth="2" />
-          <rect x="10" y="14" width="14" height="3" rx="1.5" fill="#1cb0f6" />
-          <rect x="10" y="22" width="20" height="3" rx="1.5" fill="#1cb0f6" />
+          <rect x="4" y="8" width="32" height="24" rx="6" fill="#2b1708" stroke="#ffb347" strokeWidth="2" />
+          <rect x="10" y="14" width="14" height="3" rx="1.5" fill="#ffb347" />
+          <rect x="10" y="22" width="20" height="3" rx="1.5" fill="#ffb347" />
         </svg>
       ),
       title: "Fill in the Blank",
@@ -27,9 +27,9 @@ export function ExerciseTypes() {
     {
       icon: (
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" role="img" aria-hidden="true">
-          <rect x="6" y="6" width="28" height="28" rx="6" fill="#d7ffb8" stroke="#58cc02" strokeWidth="2" />
-          <path d="M14 14l6 6-6 6" stroke="#58cc02" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <line x1="22" y1="26" x2="28" y2="26" stroke="#58cc02" strokeWidth="2.5" strokeLinecap="round" />
+          <rect x="6" y="6" width="28" height="28" rx="6" fill="#3a1a08" stroke="#ff6a00" strokeWidth="2" />
+          <path d="M14 14l6 6-6 6" stroke="#ff6a00" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="22" y1="26" x2="28" y2="26" stroke="#ff6a00" strokeWidth="2.5" strokeLinecap="round" />
         </svg>
       ),
       title: "Arrange Code",
@@ -37,8 +37,8 @@ export function ExerciseTypes() {
     {
       icon: (
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" role="img" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" fill="#d7ffb8" stroke="#58cc02" strokeWidth="2" />
-          <text x="20" y="26" fontFamily="sans-serif" fontSize="18" textAnchor="middle" fontWeight="700" fill="#58cc02">?</text>
+          <circle cx="20" cy="20" r="18" fill="#3a1a08" stroke="#ff6a00" strokeWidth="2" />
+          <text x="20" y="26" fontFamily="sans-serif" fontSize="18" textAnchor="middle" fontWeight="700" fill="#ff6a00">?</text>
         </svg>
       ),
       title: "Predict Output",
@@ -56,8 +56,8 @@ export function ExerciseTypes() {
     {
       icon: (
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" role="img" aria-hidden="true">
-          <rect x="4" y="8" width="32" height="24" rx="6" fill="#d7ffb8" stroke="#58cc02" strokeWidth="2" />
-          <path d="M14 20l4 4 8-8" stroke="#58cc02" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="4" y="8" width="32" height="24" rx="6" fill="#3a1a08" stroke="#ff6a00" strokeWidth="2" />
+          <path d="M14 20l4 4 8-8" stroke="#ff6a00" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ),
       title: "Write Code",
@@ -65,9 +65,9 @@ export function ExerciseTypes() {
     {
       icon: (
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" role="img" aria-hidden="true">
-          <rect x="4" y="8" width="32" height="24" rx="6" fill="#bbe7fc" stroke="#1cb0f6" strokeWidth="2" />
-          <path d="M13 15h14M13 20h9M13 25h14" stroke="#1cb0f6" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="28" cy="26" r="5" fill="#1cb0f6" />
+          <rect x="4" y="8" width="32" height="24" rx="6" fill="#2b1708" stroke="#ffb347" strokeWidth="2" />
+          <path d="M13 15h14M13 20h9M13 25h14" stroke="#ffb347" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="28" cy="26" r="5" fill="#ffb347" />
           <path d="M26 26l1.5 1.5L30 25" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ),

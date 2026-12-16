@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   // itself still renders (or 404s) for visitors.
   if (!profile || profile.isPrivate) {
     return {
-      title: { absolute: `@${username} — Codingo` },
+      title: { absolute: `@${username} — CodeiishLabs` },
       robots: { index: false, follow: false },
     };
   }
@@ -31,18 +31,18 @@ export async function generateMetadata({ params }) {
   const xp = profile.xp ?? 0;
   const level = profile.level ?? 1;
   return {
-    title: { absolute: `@${username} — Codingo` },
-    description: `${name} is learning to code on Codingo — ${xp} XP, level ${level}. Join free and start your own streak.`,
+    title: { absolute: `@${username} — CodeiishLabs` },
+    description: `${name} is learning to code on CodeiishLabs — ${xp} XP, level ${level}. Join free and start your own streak.`,
     alternates: { canonical: `/u/${username}` },
     openGraph: {
-      title: `@${username} on Codingo`,
+      title: `@${username} on CodeiishLabs`,
       description: `${name} — ${xp} XP, level ${level}. Learn to code free, fun, together.`,
       type: "profile",
       username: profile.username,
     },
     twitter: {
       card: "summary",
-      title: `@${username} on Codingo`,
+      title: `@${username} on CodeiishLabs`,
       description: `${name} — ${xp} XP, level ${level}. Learn to code free, fun, together.`,
     },
   };
@@ -61,7 +61,7 @@ export default async function PublicProfilePage({ params }) {
       <header className="border-b-2 border-faded-gray bg-paper-white">
         <div className="mx-auto flex h-[60px] w-full max-w-[1100px] items-center justify-between px-4 sm:px-6">
           <Link href="/" className="font-feather text-[22px] font-black tracking-[-0.02em] text-eager-green">
-            Codingo
+            CodeiishLabs
           </Link>
           {viewer ? (
             <Link

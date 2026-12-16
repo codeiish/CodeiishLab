@@ -10,6 +10,7 @@ import { calcStreak } from "../utils/streak.js";
 import { getLevelForXpPrecise, getXpForLevel } from "../utils/level.js";
 import { checkBadges } from "../utils/badges.js";
 import { CC_PER_LESSON, CC_PERFECT_BONUS } from "../utils/hearts.js";
+import { rolloverIfNeeded } from "../lib/leagues.js";
 
 const router = Router();
 
@@ -120,6 +121,9 @@ router.post("/", requireAuth, async (req: AuthedRequest, res) => {
         user.dailyXp = xpAwarded;
         user.dailyXpDate = todayStr;
       }
+
+      await rolloverIfNeeded(user, User);
+      user.weeklyXp = (user.weeklyXp ?? 0) + xpAwarded;
 
       user.xp = newXp;
       user.level = newLevel;

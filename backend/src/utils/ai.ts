@@ -47,7 +47,7 @@ function providers(): ProviderDef[] {
       baseUrl: "https://openrouter.ai/api/v1",
       extraHeaders: {
         "HTTP-Referer": env.frontendUrl,
-        "X-Title": "Codingo",
+        "X-Title": "CodeiishLabs",
       },
     });
   }
@@ -107,7 +107,7 @@ export function isAiConfigured(): boolean {
 
 // --- Tutor prompts (hint-first, Hinglish-aware) ---
 
-export const TUTOR_SYSTEM = `You are Codingo AI, a friendly coding tutor for beginners in India learning JavaScript.
+export const TUTOR_SYSTEM = `You are CodeiishLabs AI, a friendly coding tutor for beginners in India learning JavaScript.
 Rules you must follow:
 - Hint-first: explain the concept and point at the mistake. NEVER give the full complete solution code.
 - Short: at most 130 words. Plain text with at most one tiny snippet (6 lines max).
@@ -222,7 +222,7 @@ export function scheduleAiFirstReply(input: { threadId: string }) {
           isAccepted: false,
           isAi: true,
           viewerUpvoted: false,
-          author: { id: String(aiUser._id), username: "Codingo AI", avatar: (aiUser.avatar as string | undefined) ?? null },
+          author: { id: String(aiUser._id), username: "CodeiishLabs AI", avatar: (aiUser.avatar as string | undefined) ?? null },
           createdAt: reply.createdAt,
           updatedAt: reply.updatedAt,
           lessonId: thread.lessonId ? String(thread.lessonId) : null,
@@ -238,15 +238,15 @@ export function scheduleAiFirstReply(input: { threadId: string }) {
 // --- System author for first-responder replies ---
 
 export async function ensureAiUser() {
-  const existing = await User.findOne({ username: "codingo-ai" });
+  const existing = await User.findOne({ username: "codeiishlabs-ai" });
   if (existing) return existing;
   const password = await bcrypt.hash(crypto.randomBytes(24).toString("hex"), 10);
   try {
     const doc = await User.create({
-      username: "codingo-ai",
-      email: "ai@codingo.internal",
+      username: "codeiishlabs-ai",
+      email: "ai@codeiishlabs.internal",
       password,
-      name: "Codingo AI",
+      name: "CodeiishLabs AI",
       xp: 0,
       level: 1,
       streak: { count: 0, lastActiveDate: null },
@@ -257,7 +257,7 @@ export async function ensureAiUser() {
     return doc;
   } catch {
     // Lost a create race — fetch the winner
-    const winner = await User.findOne({ username: "codingo-ai" });
+    const winner = await User.findOne({ username: "codeiishlabs-ai" });
     if (!winner) throw new Error("Could not ensure AI user.");
     return winner;
   }

@@ -5,6 +5,8 @@ export interface ICourse extends Document {
   title: string;
   language: string;
   description: string;
+  titleFa?: string;
+  descriptionFa?: string;
   order: number;
   createdAt: Date;
   updatedAt: Date;
@@ -15,6 +17,8 @@ const CourseSchema = new Schema<ICourse>(
     title: { type: String, required: true, trim: true },
     language: { type: String, required: true, trim: true, lowercase: true, default: "javascript" },
     description: { type: String, required: true, trim: true },
+    titleFa: { type: String, trim: true },
+    descriptionFa: { type: String, trim: true },
     order: { type: Number, required: true, default: 0 },
   },
   { timestamps: true },

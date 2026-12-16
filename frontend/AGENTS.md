@@ -8,6 +8,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Project rules — Codingo
+# Project rules — CodeiishLabs
 
 - No emoji in app UI code (`app/`, `components/`, `lib/`, `stores/`). Use lucide-react icons (Flame, Zap, Trophy, …) instead. Marketing docs (`README.md`, `docs.md`) are excluded.

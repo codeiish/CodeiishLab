@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-/* BrandLogo — shared Codingo logo + wordmark lockup.
+/* BrandLogo — shared CodeiishLabs logo + wordmark lockup.
    Single source of truth so the landing Navbar, app Sidebar,
    mobile top bar, footer and mobile menu stay consistent.
    Logo art lives in `public/` (master: /apple-touch-icon.png).
    Server component; next/image optimizes the local file. */
 
 const WORDMARK_COLORS = {
-  default: "text-eager-green",
+  default: "text-ember-orange",
   inverted: "text-paper-white",
 };
 
@@ -16,7 +16,7 @@ export function BrandMark({ size = 32, className = "", priority = false }) {
   return (
     <Image
       src="/apple-touch-icon.png"
-      alt="Codingo logo"
+      alt="CodeiishLabs logo"
       width={size}
       height={size}
       priority={priority}
@@ -36,7 +36,7 @@ export function BrandLogo({
   return (
     <Link
       href={href}
-      aria-label="Codingo home"
+      aria-label="CodeiishLabs home"
       className="inline-flex items-center gap-2"
     >
       <BrandMark size={size} priority={priority} />
@@ -44,7 +44,7 @@ export function BrandLogo({
         <span
           className={`font-feather leading-none font-black tracking-[-0.02em] ${WORDMARK_COLORS[variant] ?? WORDMARK_COLORS.default} ${wordmarkSize}`}
         >
-          Codingo
+          CodeiishLabs
         </span>
       ) : null}
     </Link>

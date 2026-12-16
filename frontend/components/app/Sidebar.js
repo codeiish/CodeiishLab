@@ -9,10 +9,13 @@ import { getXpProgress } from "@/lib/level";
 import { SidebarStats } from "@/components/app/UserStats";
 import { UserAvatar } from "@/components/app/UserAvatar";
 import { useProgressStore } from "@/stores/progressStore";
+import { useLocale } from "@/lib/i18n/LocaleContext";
+import { LanguageToggle } from "@/components/i18n/LanguageToggle";
 
-const NAV = [
+function navItems(t) {
+  return [
   {
-    label: "Dashboard",
+    label: t("app.nav.dashboard"),
     href: "/app",
     icon: (active) => (
       <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -22,7 +25,7 @@ const NAV = [
     ),
   },
   {
-    label: "Learn",
+    label: t("app.nav.learn"),
     href: "/app/learn",
     icon: (active) => (
       <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -32,7 +35,7 @@ const NAV = [
     ),
   },
   {
-    label: "Community",
+    label: t("app.nav.community"),
     href: "/app/community",
     icon: (active) => (
       <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -44,7 +47,7 @@ const NAV = [
     ),
   },
   {
-    label: "Leaderboard",
+    label: t("app.nav.leaderboard"),
     href: "/app/leaderboard",
     icon: (active) => (
       <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -58,7 +61,7 @@ const NAV = [
     ),
   },
   {
-    label: "Profile",
+    label: t("app.nav.profile"),
     href: "/app/profile",
     icon: (active) => (
       <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -67,7 +70,8 @@ const NAV = [
       </svg>
     ),
   },
-];
+  ];
+}
 
 function isActive(pathname, href) {
   if (href === "/app") return pathname === "/app";
@@ -78,6 +82,19 @@ export function Sidebar({ user }) {
   const pathname = usePathname();
   const router = useRouter();
   const [pending, setPending] = useState(null);
+  const { t } = useLocale();
+  const NAV = navItems(t);
+  if (user?.isAdmin) {
+    NAV.push({
+      label: t("app.nav.admin"),
+      href: "/admin",
+      icon: (active) => (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" />
+        </svg>
+      ),
+    });
+  }
 
   useEffect(() => {
     for (const item of NAV) {
@@ -118,7 +135,7 @@ export function Sidebar({ user }) {
   const xpInfo = getXpProgress(user?.xp ?? 0);
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col border-r-2 border-faded-gray bg-paper-white md:flex">
+    <aside className="app-sidebar fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col border-r-2 border-faded-gray bg-paper-white md:flex">
       <div className="flex h-[64px] shrink-0 items-center border-b-2 border-faded-gray px-6">
         <BrandLogo href="/app" size={36} wordmarkSize="text-[22px]" />
       </div>
@@ -161,7 +178,7 @@ export function Sidebar({ user }) {
           </div>
           <div className="hidden items-center gap-1 rounded-full bg-storybook-green px-2.5 py-1 font-codingo-sans text-[12px] font-bold leading-none text-charcoal sm:flex">
             <span className="h-2 w-2 rounded-full bg-eager-green" aria-hidden="true" />
-            Lv {user?.level ?? 1}
+            {t("app.levelShort")} {user?.level ?? 1}
           </div>
         </div>
         <button
@@ -174,8 +191,9 @@ export function Sidebar({ user }) {
             <polyline points="16 17 21 12 16 7" />
             <line x1="21" y1="12" x2="9" y2="12" />
           </svg>
-          Log out
+          {t("nav.logout")}
         </button>
+        <LanguageToggle className="mt-3 w-full justify-center" />
       </div>
     </aside>
   );

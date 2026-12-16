@@ -18,12 +18,14 @@ import { Confetti } from "@/components/lesson/Confetti";
 import { AiHelper } from "@/components/lesson/AiHelper";
 import { Volume2, VolumeX, Flame, Clock, PauseCircle } from "lucide-react";
 import * as progressDb from "@/lib/progressDb";
+import { useLocale } from "@/lib/i18n/LocaleContext";
 
 /* Single-screen lesson runner — one exercise at a time, distraction-free.
    Draft resume (idx + answers + checked) + exit confirm modal, no hearts/CC.
    Follows design.md (Paper White, 12px radius, 2px borders, 3D buttons) */
 
 function HintPanel({ hints, exercise }) {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const text = hints?.[0] ?? exercise?.hints?.[0];
   if (!text) return null;
@@ -40,7 +42,7 @@ function HintPanel({ hints, exercise }) {
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
             <path d="M12 17h.01" />
           </svg>
-          Hint
+          {t("lesson.hint")}
         </span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`text-pencil-gray transition-transform duration-[var(--duration-fast)] ${open ? "rotate-180" : ""}`} aria-hidden="true">
           <path d="M6 9l6 6 6-6" />
@@ -66,6 +68,7 @@ function aiPromptReady(v, ex) {
 }
 
 function ExitConfirmModal({ open, onStay, onLeave, current, total, demo = false }) {
+  const { t } = useLocale();
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -74,25 +77,25 @@ function ExitConfirmModal({ open, onStay, onLeave, current, total, demo = false 
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#e6f4ff] text-spark-blue">
           <PauseCircle className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
         </div>
-        <h2 className="mt-3 text-center font-codingo-sans text-[20px] font-black leading-[1.2] text-charcoal">Leave lesson?</h2>
+        <h2 className="mt-3 text-center font-codingo-sans text-[20px] font-black leading-[1.2] text-charcoal">{t("lesson.leaveTitle")}</h2>
         <p className="mt-2 text-center font-codingo-sans text-[14px] font-medium leading-[1.4] text-pencil-gray">
-          Your progress up to exercise <span className="font-bold text-charcoal">{current}</span> of <span className="font-bold text-charcoal">{total}</span> will be saved. You can continue later from where you left.
+          {t("lesson.leaveBody").replace("{current}", current).replace("{total}", total)}
         </p>
         <div className="mt-1.5 flex justify-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-storybook-green px-3 py-1 font-codingo-sans text-[11px] font-bold text-charcoal">
             <Clock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-            Resume anytime
+            {t("lesson.resumeAnytime")}
           </span>
         </div>
         <div className="mt-5 flex gap-3">
           <button type="button" onClick={onStay} className="flex-1 rounded-[12px] border-2 border-faded-gray bg-paper-white px-4 py-3 font-codingo-sans text-[14px] font-bold text-charcoal hover:border-charcoal">
-            Stay
+            {t("lesson.stay")}
           </button>
           <button type="button" onClick={onLeave} className="flex-1 rounded-[12px] border-2 border-eager-green bg-eager-green px-4 py-3 font-codingo-sans text-[14px] font-bold text-paper-white shadow-[0_4px_0_var(--color-deep-leaf)] hover:brightness-95">
-            Leave &amp; save
+            {t("lesson.leaveSave")}
           </button>
         </div>
-        <p className="mt-2 text-center font-codingo-sans text-[11px] font-medium text-pencil-gray">{demo ? "Progress saved on this device only — create a free account to keep XP and streaks." : "Progress saved locally — syncs when you return."}</p>
+        <p className="mt-2 text-center font-codingo-sans text-[11px] font-medium text-pencil-gray">{demo ? t("lesson.progressDemo") : t("lesson.progressSynced")}</p>
       </div>
     </div>
   );
@@ -100,6 +103,7 @@ function ExitConfirmModal({ open, onStay, onLeave, current, total, demo = false 
 
 export function LessonRunner({ lesson, exercises, nextLesson, demo = false }) {
   const router = useRouter();
+  const { t } = useLocale();
   // Demo runs unauthenticated: leaving goes to the landing page, completion
   // skips the authed progress save, and the AI helper (account/budget-bound)
   // is hidden. Everything else — checks, drafts, code running — is shared.
@@ -483,9 +487,11 @@ export function LessonRunner({ lesson, exercises, nextLesson, demo = false }) {
             <path d="M20 6L9 17l-5-5" />
           </svg>
         </div>
-        <h1 className="font-codingo-sans text-[32px] font-bold leading-[1.2] text-charcoal">Lesson complete!</h1>
+        <h1 className="font-codingo-sans text-[32px] font-bold leading-[1.2] text-charcoal">{t("lesson.complete")}!</h1>
         <p className="max-w-[480px] font-codingo-sans text-[15px] font-medium leading-[1.4] text-pencil-gray">
-          You scored {score}%. {score >= 80 ? "Great job — keep the streak going!" : "Keep practicing — you can retry."}
+          {t("lesson.score")
+            .replace("{score}", score)
+            .replace("{note}", score >= 80 ? t("lesson.scoreGood") : t("lesson.scoreRetry"))}
         </p>
         {offlineSaved ? (
           <div className="w-full max-w-[480px] rounded-[12px] border-2 border-[#ffd8a8] bg-[#fff4e6] px-4 py-3">
@@ -539,7 +545,7 @@ export function LessonRunner({ lesson, exercises, nextLesson, demo = false }) {
         {demo ? (
           <div className="flex w-full max-w-[480px] flex-col gap-3 sm:flex-row">
             <Button variant="primary" className="flex-1" href="/signup">
-              Create free account
+              {t("demo.createAccount")}
             </Button>
             <Button
               variant="outline"
@@ -554,7 +560,7 @@ export function LessonRunner({ lesson, exercises, nextLesson, demo = false }) {
                 setDone(false);
               }}
             >
-              Replay demo
+              {t("demo.restart")}
             </Button>
           </div>
         ) : (
@@ -565,11 +571,11 @@ export function LessonRunner({ lesson, exercises, nextLesson, demo = false }) {
             </Button>
           ) : (
             <Button variant="primary" className="flex-1" onClick={() => router.push(exitPath)}>
-              Back to path
+              {t("lesson.backToPath")}
             </Button>
           )}
           <Button variant="outline" className="flex-1 bg-paper-white" onClick={() => router.push(exitPath)}>
-            {nextLesson ? "Path" : "Back to path"}
+            {nextLesson ? t("lesson.path") : t("lesson.backToPath")}
           </Button>
           <Button variant="outline" className="flex-1 bg-paper-white" onClick={() => router.push("/app")}>
             Dashboard
@@ -591,12 +597,12 @@ export function LessonRunner({ lesson, exercises, nextLesson, demo = false }) {
         {draftRestored ? (
           <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-storybook-green px-2.5 py-1 font-codingo-sans text-[11px] font-black leading-none text-charcoal">
             <Clock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-            Resumed
+            {t("lesson.resumed")}
           </span>
         ) : null}
         <button
           type="button"
-          aria-label={muted ? "Unmute sounds" : "Mute sounds"}
+          aria-label={muted ? t("lesson.unmute") : t("lesson.mute")}
           aria-pressed={muted}
           onClick={() => setMuted(toggleMuted())}
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] border-2 border-faded-gray bg-paper-white text-pencil-gray transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:border-charcoal hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
@@ -606,10 +612,10 @@ export function LessonRunner({ lesson, exercises, nextLesson, demo = false }) {
       </div>
 
       {draftRestored ? (
-        <div className="rounded-[12px] border-2 border-spark-blue bg-[#e6f4ff] px-4 py-2.5">
+        <div className="rounded-[12px] border-2 border-spark-blue bg-pale-sky px-4 py-2.5">
           <p className="flex items-center gap-2 font-codingo-sans text-[13px] font-bold text-spark-blue">
             <Clock className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            Resumed from exercise {idx + 1} — your answers were restored.
+            {t("lesson.resumedFrom").replace("{n}", idx + 1)}
             <button type="button" onClick={async () => {
               setIdx(0);
               setAnswers({});
@@ -621,7 +627,7 @@ export function LessonRunner({ lesson, exercises, nextLesson, demo = false }) {
                 await progressDb.removeLessonDraft(String(lesson._id), uid);
                 window.dispatchEvent(new Event("codingo:draft-update"));
               } catch {}
-            }} className="ml-auto font-codingo-sans text-[12px] font-black text-spark-blue underline hover:no-underline">Restart</button>
+            }} className="ml-auto font-codingo-sans text-[12px] font-black text-spark-blue underline hover:no-underline">{t("demo.restart")}</button>
           </p>
         </div>
       ) : null}
@@ -677,28 +683,28 @@ export function LessonRunner({ lesson, exercises, nextLesson, demo = false }) {
           onClick={handleExitRequest}
           disabled={saving || checking}
         >
-          Exit
+          {t("lesson.exit")}
         </Button>
         <div className="flex-1" />
         {!hasChecked ? (
           <div className="flex flex-col items-end gap-1.5">
             {isCodeType && !codeEdited ? (
               <p className="font-codingo-sans text-[12px] font-bold text-pencil-gray">
-                Edit the code above to enable Check
+                {t("lesson.editFirst")}
               </p>
             ) : null}
             <Button
               variant="primary"
               onClick={handleCheck}
               disabled={checking || (!isCodeType && needsAnswer) || (isCodeType && !codeEdited)}
-              title={isCodeType && !codeEdited ? "Edit the code first" : undefined}
+              title={isCodeType && !codeEdited ? t("lesson.editFirst") : undefined}
             >
-              {checking ? "Checking…" : "Check"}
+              {checking ? t("lesson.checking") : t("lesson.check")}
             </Button>
           </div>
         ) : (
           <Button variant="primary" onClick={handleNext} disabled={saving}>
-            {saving ? "Saving…" : isLast ? "Complete" : "Next"}
+            {saving ? t("lesson.saving") : isLast ? t("lesson.complete") : t("lesson.next")}
           </Button>
         )}
       </div>

@@ -12,7 +12,7 @@ export function CTA() {
           ready to start coding?
         </h2>
         <p className="mx-auto mt-4 max-w-[480px] font-codingo-sans text-body leading-body font-medium text-pencil-gray">
-          Join Codingo and start your programming journey today.
+          Join CodeiishLabs and start your programming journey today.
           No credit card. No ads. Just code.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

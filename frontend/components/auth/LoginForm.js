@@ -8,8 +8,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { loginUser, googleSignIn, API_BASE } from "@/lib/api";
+import { useLocale } from "@/lib/i18n/LocaleContext";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function nextPathFor(user) {
+  if (!user) return "/app";
+  if (user.mustChangePassword) return "/change-password";
+  if (!user.onboardingCompleted) return "/onboarding";
+  return "/app";
+}
 
 function EyeIcon({ off }) {
   return (
@@ -40,6 +48,7 @@ function EyeIcon({ off }) {
 
 export function LoginForm() {
   const router = useRouter();
+  const { t } = useLocale();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
@@ -109,10 +118,8 @@ export function LoginForm() {
       }
 
       setDone(true);
-      const needsOnboarding = data?.user && !data.user.onboardingCompleted;
       window.setTimeout(() => {
-        router.push(needsOnboarding ? "/onboarding" : "/app");
-        router.refresh();
+        router.push(nextPathFor(data?.user));
       }, 600);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Network error. Is the backend running at " + API_BASE + "?";
@@ -140,10 +147,8 @@ export function LoginForm() {
         return;
       }
       setDone(true);
-      const needsOnboarding = data?.user && !data.user.onboardingCompleted;
       window.setTimeout(() => {
-        router.push(needsOnboarding ? "/onboarding" : "/app");
-        router.refresh();
+        router.push(nextPathFor(data?.user));
       }, 600);
     } catch {
       setServerError("Network error. Is the backend running at " + API_BASE + "?");
@@ -154,7 +159,7 @@ export function LoginForm() {
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
       {/* Email */}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="login-email">Email</Label>
+        <Label htmlFor="login-email">{t("auth.login.email")}</Label>
         <Input
           id="login-email"
           type="email"
@@ -182,12 +187,12 @@ export function LoginForm() {
       {/* Password */}
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-4">
-          <Label htmlFor="login-password">Password</Label>
+          <Label htmlFor="login-password">{t("auth.login.password")}</Label>
           <Link
             href="/forgot-password"
             className="font-codingo-sans text-[13px] font-bold leading-[1.23] text-spark-blue transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
           >
-            Forgot password?
+            {t("auth.login.forgot")}
           </Link>
         </div>
         <div className="relative">
@@ -211,7 +216,7 @@ export function LoginForm() {
           />
           <button
             type="button"
-            aria-label={showPw ? "Hide password" : "Show password"}
+            aria-label={t("auth.showPassword")}
             aria-pressed={showPw}
             onClick={() => setShowPw((v) => !v)}
             className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[12px] text-pencil-gray transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
@@ -234,7 +239,7 @@ export function LoginForm() {
           onChange={(e) => setRemember(e.target.checked)}
           className="h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-faded-gray bg-paper-white accent-eager-green outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
         />
-        Remember me
+        {t("auth.login.remember")}
       </label>
 
       {/* Server error banner */}
@@ -255,7 +260,7 @@ export function LoginForm() {
             Signing in…
           </span>
         ) : (
-          "Log in"
+          t("auth.login.submit")
         )}
       </Button>
 
@@ -288,12 +293,12 @@ export function LoginForm() {
       ) : null}
 
       <p className="text-center font-codingo-sans text-[14px] font-medium leading-[1.4] text-pencil-gray">
-        Don&apos;t have an account?{" "}
+        {t("auth.login.noAccount")}{" "}
         <Link
           href="/signup"
           className="font-bold text-spark-blue transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
         >
-          Sign up
+          {t("auth.login.signupLink")}
         </Link>
       </p>
     </form>

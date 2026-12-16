@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { API_BASE } from "@/lib/api";
 import { LessonRunner } from "@/components/lesson/LessonRunner";
 import { Check, Eye, Lock, MessageCircle } from "lucide-react";
+import { getServerLocale } from "@/lib/i18n/getServerLocale";
+import { translate } from "@/lib/i18n/translations";
+import { CoursePaywall } from "@/components/learn/CoursePaywall";
 
 async function getLesson(lessonId) {
   const cookieStore = await cookies();
@@ -12,6 +15,10 @@ async function getLesson(lessonId) {
     cache: "no-store",
   });
   if (res.status === 404) return null;
+  if (res.status === 402) {
+    const body = await res.json().catch(() => ({}));
+    return { paywall: true, ...body };
+  }
   if (!res.ok) throw new Error("Failed to load lesson");
   const data = await res.json();
   return data;
@@ -175,26 +182,36 @@ export default async function LessonPage({ params }) {
   const [data, progress, nextLesson] = await Promise.all([getLesson(lessonId), getProgress(lessonId), getNextLesson(lessonId)]);
   if (!data) notFound();
 
+  if (data.paywall) {
+    return (
+      <div className="mx-auto w-full max-w-[640px]">
+        <CoursePaywall courseId={data.courseId} courseTitle={data.courseTitle} priceToman={data.priceToman} />
+      </div>
+    );
+  }
+
   const { lesson, exercises } = data;
   const isCompleted = progress?.status === "completed";
+  const locale = await getServerLocale();
+  const t = (key) => translate(locale, key);
 
   return (
     <div className="mx-auto w-full max-w-[900px]">
       <div className="mb-4 flex items-center gap-3">
         <span className="font-codingo-sans text-[13px] font-bold uppercase tracking-[0.04em] text-pencil-gray">
-          {lesson.title} · {exercises.length} exercises
+          {lesson.title} · {exercises.length} {t("lesson.exercises")}
         </span>
         <Link
           href={`/app/community?lessonId=${String(lesson._id)}`}
           className="inline-flex items-center gap-1.5 rounded-[12px] border-2 border-faded-gray bg-paper-white px-3 py-1.5 font-codingo-sans text-[13px] font-bold text-spark-blue transition-colors hover:border-spark-blue"
         >
           <MessageCircle className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-          Discuss
+          {t("lesson.discuss")}
         </Link>
         {isCompleted ? (
           <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-storybook-green px-3 py-1 font-codingo-sans text-[11px] font-bold uppercase tracking-[0.04em] text-charcoal">
             <Eye className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-            View only
+            {t("lesson.viewOnlyBadge")}
           </span>
         ) : null}
       </div>
@@ -205,19 +222,22 @@ export default async function LessonPage({ params }) {
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-eager-green text-paper-white">
               <Check className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
             </div>
-            <h1 className="mt-3 font-codingo-sans text-[20px] font-bold leading-[1.2] text-charcoal">You’ve completed this lesson</h1>
+            <h1 className="mt-3 font-codingo-sans text-[20px] font-bold leading-[1.2] text-charcoal">{t("lesson.completedTitle")}</h1>
             <p className="mt-1 font-codingo-sans text-[14px] font-medium leading-[1.4] text-charcoal">
-              Score {progress?.score ?? 100}% · {progress?.bestScore ?? progress?.score ?? 100}% best · {lesson.xpReward ?? 10} XP earned
+              {t("lesson.scoreLine")
+                .replace("{score}", progress?.score ?? 100)
+                .replace("{best}", progress?.bestScore ?? progress?.score ?? 100)
+                .replace("{xp}", lesson.xpReward ?? 10)}
             </p>
             <p className="mx-auto mt-2 max-w-[520px] font-codingo-sans text-[13px] font-medium leading-[1.4] text-charcoal">
-              This lesson is now view-only — you can’t redo it, but you can review the exercises and correct answers below.
+              {t("lesson.viewOnly")}
             </p>
             <div className="mt-4 flex justify-center gap-3">
               <Link
                 href="/app/learn"
                 className="inline-flex items-center justify-center rounded-[12px] border-2 border-eager-green bg-eager-green px-5 py-2.5 font-codingo-sans text-[14px] font-bold text-paper-white shadow-[0_4px_0_var(--color-deep-leaf)]"
               >
-                Back to path
+                {t("lesson.backToPath")}
               </Link>
             </div>
           </div>
@@ -231,7 +251,7 @@ export default async function LessonPage({ params }) {
           <div className="rounded-[12px] border-2 border-faded-gray bg-paper-white p-4 text-center">
             <p className="inline-flex items-center gap-1.5 font-codingo-sans text-[13px] font-bold text-pencil-gray">
               <Lock className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-              View-only — progress already saved
+              {t("lesson.viewOnlyFooter")}
             </p>
           </div>
         </div>

@@ -13,6 +13,9 @@ import usersRouter from "./routes/users.js";
 import leaderboardRouter from "./routes/leaderboard.js";
 import economyRouter from "./routes/economy.js";
 import aiRouter from "./routes/ai.js";
+import adminRouter from "./routes/admin.js";
+import pollsRouter from "./routes/polls.js";
+import leagueRouter from "./routes/league.js";
 
 export function createApp() {
   const app = express();
@@ -74,6 +77,9 @@ export function createApp() {
   app.use("/api/leaderboard", leaderboardRouter);
   app.use("/api/economy", economyRouter);
   app.use("/api/ai", aiRouter);
+  app.use("/api/admin", adminRouter);
+  app.use("/api/polls", pollsRouter);
+  app.use("/api/league", leagueRouter);
 
   // 404
   app.use((_req, res) => {

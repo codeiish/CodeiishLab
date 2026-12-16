@@ -1,25 +1,20 @@
-import { Nunito, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import { siteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, OG_IMAGE } from "@/lib/site";
 import { RegisterSW } from "@/components/pwa/RegisterSW";
+import { LocaleProvider } from "@/lib/i18n/LocaleContext";
+import { getServerLocale } from "@/lib/i18n/getServerLocale";
 
-/* design.md substitutes: feather/ codingo-sans are unavailable, so
+/* design.md substitutes: feather/codingo-sans are unavailable, so
    Nunito (800/900) backs --font-feather (display) and Nunito Sans
-   (500/700) backs --font-codingo-sans (body). */
+   (500/700) backs --font-codingo-sans (body).
 
-const feather = Nunito({
-  variable: "--font-feather",
-  subsets: ["latin"],
-  weight: ["800", "900"],
-  display: "swap",
-});
-
-const codingoSans = Nunito_Sans({
-  variable: "--font-codingo-sans",
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  display: "swap",
-});
+   Loaded via a plain <link> (below) instead of next/font/google:
+   Turbopack's Google-Fonts resolver (@vercel/turbopack-next/internal/
+   font/google/font) fails to resolve in this environment and was
+   breaking every route's compile — a <link> sidesteps that loader
+   entirely while keeping the same font families and weights. */
+const feather = { variable: "" };
+const codingoSans = { variable: "" };
 
 const BASE = siteUrl();
 
@@ -40,7 +35,7 @@ export const metadata = {
     "programming practice",
     "coding streak",
   ],
-  authors: [{ name: "Ayush", url: "https://github.com/user-synax" }],
+  authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   alternates: {
     canonical: "/",
@@ -102,18 +97,34 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#58cc02",
+  themeColor: "#ff6a00",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const locale = await getServerLocale();
+  const dir = locale === "fa" ? "rtl" : "ltr";
+
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={dir}
       className={`${feather.variable} ${codingoSans.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Nunito+Sans:wght@500;700&family=Vazirmatn:wght@500;700;800;900&display=swap"
+        />
+        <style>{`
+          :root { --font-feather: "Nunito", sans-serif; --font-codingo-sans: "Nunito Sans", sans-serif; }
+          html[dir="rtl"] { --font-feather: "Vazirmatn", sans-serif; --font-codingo-sans: "Vazirmatn", sans-serif; }
+        `}</style>
+      </head>
       <body className="min-h-full bg-paper-white font-codingo-sans text-charcoal">
         <RegisterSW />
-        {children}
+        <LocaleProvider initialLocale={locale}>{children}</LocaleProvider>
       </body>
     </html>
   );

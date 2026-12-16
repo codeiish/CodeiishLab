@@ -1,4 +1,4 @@
-/* Codingo service worker — offline-first PWA shell.
+/* CodeiishLabs service worker — offline-first PWA shell.
    Strategies (same-origin GET only; the Render API is cross-origin and untouched):
    - Navigations: network-first, falling back to the cached /offline page.
    - Versioned static assets (/_next/static, icons, sounds, images): stale-while-revalidate.

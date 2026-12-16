@@ -1,13 +1,13 @@
 import { cookies } from "next/headers";
 import { API_BASE } from "@/lib/api";
 
-/* Server-only helper — reads the httpOnly codingo_token cookie
+/* Server-only helper — reads the httpOnly codeiishlabs_token cookie
    and asks the Express backend for the current user.
    Returns the public user object or null if not authenticated.
    Uses cookies().toString() so all cookies are forwarded. */
 export async function getCurrentUser() {
   const cookieStore = await cookies();
-  const token = cookieStore.get("codingo_token")?.value;
+  const token = cookieStore.get("codeiishlabs_token")?.value;
   if (!token) return null;
 
   try {

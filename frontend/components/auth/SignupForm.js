@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { registerUser, googleSignIn, API_BASE } from "@/lib/api";
+import { useLocale } from "@/lib/i18n/LocaleContext";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -38,6 +39,7 @@ function EyeIcon({ off }) {
 
 export function SignupForm() {
   const router = useRouter();
+  const { t } = useLocale();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -115,7 +117,6 @@ export function SignupForm() {
       setDone(true);
       window.setTimeout(() => {
         router.push("/onboarding");
-        router.refresh();
       }, 600);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Network error. Is the backend running at " + API_BASE + "?";
@@ -145,7 +146,6 @@ export function SignupForm() {
       const dest = data?.user?.onboardingCompleted ? "/app" : "/onboarding";
       window.setTimeout(() => {
         router.push(dest);
-        router.refresh();
       }, 600);
     } catch {
       setServerError("Network error. Is the backend running at " + API_BASE + "?");
@@ -156,11 +156,11 @@ export function SignupForm() {
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
       {/* Username */}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="signup-username">Username</Label>
+        <Label htmlFor="signup-username">{t("auth.signup.username")}</Label>
         <Input
           id="signup-username"
           autoComplete="username"
-          placeholder="codingo_learner"
+          placeholder="codeiishlabs_learner"
           value={username}
           onChange={(e) => {
             setUsername(e.target.value);
@@ -182,7 +182,7 @@ export function SignupForm() {
 
       {/* Email */}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="signup-email">Email</Label>
+        <Label htmlFor="signup-email">{t("auth.signup.email")}</Label>
         <Input
           id="signup-email"
           type="email"
@@ -209,7 +209,7 @@ export function SignupForm() {
 
       {/* Password */}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="signup-password">Password</Label>
+        <Label htmlFor="signup-password">{t("auth.signup.password")}</Label>
         <div className="relative">
           <Input
             id="signup-password"
@@ -232,7 +232,7 @@ export function SignupForm() {
           />
           <button
             type="button"
-            aria-label={showPw ? "Hide password" : "Show password"}
+            aria-label={t("auth.showPassword")}
             aria-pressed={showPw}
             onClick={() => setShowPw((v) => !v)}
             className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[12px] text-pencil-gray transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
@@ -245,13 +245,13 @@ export function SignupForm() {
             {err("password")}
           </p>
         ) : (
-          <p className="font-codingo-sans text-[13px] font-medium leading-[1.23] text-pencil-gray">At least 6 characters.</p>
+          <p className="font-codingo-sans text-[13px] font-medium leading-[1.23] text-pencil-gray">{t("auth.signup.passwordHint")}</p>
         )}
       </div>
 
       {/* Confirm */}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="signup-confirm">Confirm password</Label>
+        <Label htmlFor="signup-confirm">{t("auth.signup.confirmPassword")}</Label>
         <div className="relative">
           <Input
             id="signup-confirm"
@@ -273,7 +273,7 @@ export function SignupForm() {
           />
           <button
             type="button"
-            aria-label={showConfirm ? "Hide password" : "Show password"}
+            aria-label={t("auth.showPassword")}
             aria-pressed={showConfirm}
             onClick={() => setShowConfirm((v) => !v)}
             className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-[12px] text-pencil-gray transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
@@ -289,19 +289,19 @@ export function SignupForm() {
       </div>
 
       <p className="font-codingo-sans text-[13px] font-medium leading-[1.23] text-pencil-gray">
-        By creating an account you agree to our{" "}
+        {t("auth.signup.terms")}{" "}
         <Link
           href="/terms"
           className="font-bold text-spark-blue hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
         >
-          Terms
+          {t("footer.terms")}
         </Link>{" "}
-        and{" "}
+        {t("auth.signup.and")}{" "}
         <Link
           href="/privacy"
           className="font-bold text-spark-blue hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
         >
-          Privacy Policy
+          {t("footer.privacy")}
         </Link>
         .
       </p>
@@ -322,7 +322,7 @@ export function SignupForm() {
             Creating account…
           </span>
         ) : (
-          "Create account"
+          t("auth.signup.submit")
         )}
       </Button>
 
@@ -354,12 +354,12 @@ export function SignupForm() {
       ) : null}
 
       <p className="text-center font-codingo-sans text-[14px] font-medium leading-[1.4] text-pencil-gray">
-        Already have an account?{" "}
+        {t("auth.signup.haveAccount")}{" "}
         <Link
           href="/login"
           className="font-bold text-spark-blue transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark-blue"
         >
-          Log in
+          {t("auth.signup.loginLink")}
         </Link>
       </p>
     </form>

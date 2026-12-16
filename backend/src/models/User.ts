@@ -27,14 +27,23 @@ export interface IUser extends Document {
   countryCode?: string | null;
   language?: string | null; // e.g. "javascript"
   onboardingCompleted?: boolean;
-  // Economy — Codingo Cash, Hearts, Daily Goal, Freeze
-  cc: number; // Codingo Cash balance
+  // Economy — CodeiishLabs Cash, Hearts, Daily Goal, Freeze
+  cc: number; // CodeiishLabs Cash balance
   hearts: number; // 0..3
   heartsUpdatedAt: Date | null; // last regen timestamp
   dailyGoalXp: number; // XP target per day (20..100)
   dailyXp: number;
   dailyXpDate: string | null; // YYYY-MM-DD
   freezes: number; // streak freeze owned
+  isAdmin: boolean;
+  role: "learner" | "moderator" | "owner";
+  mustChangePassword: boolean; // true right after an admin-forced password reset
+  hireFlag: boolean; // admin-set: "consider for hiring"
+  mission: { text: string; assignedAt: Date } | null; // admin-assigned task
+  purchasedCourses: mongoose.Types.ObjectId[]; // full-course unlocks, one-time payment each
+  league: string; // weekly league tier — Bronze/Silver/Gold/Platinum/Diamond
+  weeklyXp: number; // XP earned within the current league week
+  weeklyXpWeek: string; // ISO week key (e.g. "2026-W51") this weeklyXp belongs to
   createdAt: Date;
   updatedAt: Date;
 }
@@ -63,8 +72,11 @@ const UserSchema = new Schema<IUser>(
       minlength: 6,
       select: false, // never return by default
     },
-    // Google account id — unique when present, absent for email/password users
-    googleId: { type: String, default: null },
+    // Google account id — unique when present, absent for email/password users.
+    // No `default`: the field must stay entirely missing (not an explicit
+    // null) for email/password users, or the sparse unique index below
+    // rejects the second such signup as a duplicate key on googleId: null.
+    googleId: { type: String },
     name: { type: String, required: true, trim: true },
     avatar: { type: String, default: undefined },
     xp: { type: Number, default: 0 },
@@ -92,6 +104,21 @@ const UserSchema = new Schema<IUser>(
     dailyXp: { type: Number, default: 0, min: 0 },
     dailyXpDate: { type: String, default: null }, // YYYY-MM-DD in user's timezone
     freezes: { type: Number, default: 0, min: 0, max: 99 },
+    isAdmin: { type: Boolean, default: false },
+    role: { type: String, enum: ["learner", "moderator", "owner"], default: "learner" },
+    mustChangePassword: { type: Boolean, default: false },
+    hireFlag: { type: Boolean, default: false },
+    mission: {
+      type: new Schema(
+        { text: { type: String, trim: true, maxlength: 280 }, assignedAt: Date },
+        { _id: false },
+      ),
+      default: null,
+    },
+    purchasedCourses: { type: [Schema.Types.ObjectId], ref: "Course", default: [] },
+    league: { type: String, default: "Bronze" },
+    weeklyXp: { type: Number, default: 0, min: 0 },
+    weeklyXpWeek: { type: String, default: "" },
   },
   { timestamps: true },
 );

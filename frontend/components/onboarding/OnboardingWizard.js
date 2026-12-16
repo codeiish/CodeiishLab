@@ -62,7 +62,7 @@ export function OnboardingWizard({ user }) {
     }
     if (s === 3) {
       if (!language) e.language = "Pick a language.";
-      else if (language !== "javascript") e.language = "JavaScript is the only track for now.";
+      else if (!["javascript", "python", "html", "css"].includes(language)) e.language = "Pick a valid track.";
     }
     return e;
   }
@@ -298,7 +298,7 @@ export function OnboardingWizard({ user }) {
         <div className="flex flex-col gap-6">
           <div className="text-center">
             <h1 className="font-codingo-sans text-[28px] font-bold leading-[1.2] text-charcoal sm:text-[32px]">What do you want to learn?</h1>
-            <p className="mt-2 font-codingo-sans text-[15px] font-medium leading-[1.4] text-pencil-gray">Pick your track. For now JavaScript is ready — more languages coming soon.</p>
+            <p className="mt-2 font-codingo-sans text-[15px] font-medium leading-[1.4] text-pencil-gray">Pick your track. You can switch anytime from the Learn page.</p>
           </div>
 
           <LanguageGrid value={language} onChange={setLanguage} />

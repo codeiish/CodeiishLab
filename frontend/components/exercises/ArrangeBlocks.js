@@ -49,6 +49,7 @@ export function ArrangeBlocks({ exercise, value, onChange, showResult }) {
                 type="button"
                 onClick={() => toggle(idx)}
                 disabled={showResult}
+                dir="ltr"
                 className="w-full rounded-[12px] border-2 border-eager-green bg-storybook-green px-4 py-2.5 text-left font-mono text-[13px] font-medium leading-[1.5] text-charcoal transition-all duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)]"
               >
                 {blocks[idx]}
@@ -65,6 +66,7 @@ export function ArrangeBlocks({ exercise, value, onChange, showResult }) {
             type="button"
             onClick={() => toggle(idx)}
             disabled={showResult}
+            dir="ltr"
             className="rounded-[12px] border-2 border-faded-gray bg-paper-white px-4 py-2 font-mono text-[13px] font-medium text-charcoal transition-colors hover:border-charcoal disabled:opacity-60"
           >
             {blocks[idx]}

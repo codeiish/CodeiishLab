@@ -26,7 +26,7 @@ export function PredictOutput({ exercise, value, onChange, showResult }) {
         <div className="border-b-2 border-faded-gray bg-faded-gray/10 px-4 py-2">
           <p className="font-mono text-[12px] font-bold uppercase tracking-[0.04em] text-pencil-gray">Code</p>
         </div>
-        <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.6] text-charcoal">
+        <pre dir="ltr" className="overflow-x-auto p-4 text-left font-mono text-[13px] leading-[1.6] text-charcoal">
           <code>{snippet}</code>
         </pre>
       </div>

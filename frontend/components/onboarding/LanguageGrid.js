@@ -3,8 +3,8 @@
 const LANGUAGES = [
   { id: "javascript", label: "JavaScript", desc: "For web & apps", icon: "JS", color: "#f7df1e", available: true },
   { id: "python", label: "Python", desc: "For AI & data", icon: "Py", color: "#3776ab", available: true },
-  { id: "java", label: "Java", desc: "Coming soon", icon: "Ja", color: "#007396", available: false },
-  { id: "cpp", label: "C++", desc: "Coming soon", icon: "C+", color: "#00599c", available: false },
+  { id: "html", label: "HTML", desc: "Structure the web", icon: "H5", color: "#e34c26", available: true },
+  { id: "css", label: "CSS", desc: "Style the web", icon: "C3", color: "#264de4", available: true },
 ];
 
 export function LanguageGrid({ value, onChange }) {

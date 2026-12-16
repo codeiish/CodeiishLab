@@ -19,6 +19,14 @@ export interface IExercise extends Document {
   solution: Record<string, unknown>;
   explanation: string;
   hints: string[];
+  // Persian overlay — only the natural-language fields (code in `content`
+  // such as `code`/`snippet`/`blocks`/`starterCode` stays untranslated;
+  // `contentFa` only overrides the human-language parts, e.g. `options` for
+  // multiple_choice or `scenario`/`checklist` for ai_prompt).
+  promptFa?: string;
+  explanationFa?: string;
+  hintsFa?: string[];
+  contentFa?: Record<string, unknown>;
   order: number;
   createdAt: Date;
   updatedAt: Date;
@@ -37,6 +45,10 @@ const ExerciseSchema = new Schema<IExercise>(
     solution: { type: Schema.Types.Mixed, required: true },
     explanation: { type: String, required: true, trim: true },
     hints: { type: [String], default: [] },
+    promptFa: { type: String, trim: true },
+    explanationFa: { type: String, trim: true },
+    hintsFa: { type: [String], default: undefined },
+    contentFa: { type: Schema.Types.Mixed },
     order: { type: Number, required: true, default: 0 },
   },
   { timestamps: true },

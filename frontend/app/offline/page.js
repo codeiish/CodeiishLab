@@ -1,7 +1,7 @@
 import { OfflineView } from "@/components/pwa/OfflineView";
 
 export const metadata = {
-  title: { absolute: "Offline — Codingo" },
+  title: { absolute: "Offline — CodeiishLabs" },
   robots: { index: false, follow: false },
 };
 

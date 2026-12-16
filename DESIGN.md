@@ -1,11 +1,11 @@
-# Codingo — Style Reference
+# CodeiishLabs — Style Reference
 > Playful classroom mascot on white paper
 
 **Theme:** light
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-Codingo's interface treats the page like a children's storybook: white paper canvas, chubby rounded display type, and a single saturated green that reads as 'correct answer' the moment it appears. Body copy stays calm in mid-gray so the green and its accent blue can do all the emotional work — green for progress and headings, blue for interactive links and secondary actions. Components are pill-shaped or chunky-rounded with thick 2px borders in black or color, giving every button the feel of a sticker pressed onto the page rather than a flat UI control. Buttons add a chunky 4px bottom edge in a darker shade of their fill that compresses when pressed, like a toy key clicking down.
+CodeiishLabs's interface treats the page like a children's storybook: white paper canvas, chubby rounded display type, and a single saturated green that reads as 'correct answer' the moment it appears. Body copy stays calm in mid-gray so the green and its accent blue can do all the emotional work — green for progress and headings, blue for interactive links and secondary actions. Components are pill-shaped or chunky-rounded with thick 2px borders in black or color, giving every button the feel of a sticker pressed onto the page rather than a flat UI control. Buttons add a chunky 4px bottom edge in a darker shade of their fill that compresses when pressed, like a toy key clicking down.
 
 ## Tokens — Colors
 
@@ -178,7 +178,7 @@ Flat colored mascot characters placed in the right half of each section, no cont
 ### Don't
 - Don't put colored text in body paragraphs — body stays in #777777 or #4b4b4b so the green headlines own the page.
 - Don't use sharp corners; even small tags and pills use 12px radius.
-- Don't introduce gradients, glass effects, or drop shadows — Codingo's surfaces are flat sticker-like fills with thick borders. The ONLY shadow allowed anywhere is the 4px button bottom press-edge defined above.
+- Don't introduce gradients, glass effects, or drop shadows — CodeiishLabs's surfaces are flat sticker-like fills with thick borders. The ONLY shadow allowed anywhere is the 4px button bottom press-edge defined above.
 - Don't use feather at sizes below 48px; it is a display face only. Subheadings 19-32px use codingo-sans 700.
 - Don't place CTA buttons on colored backgrounds without testing contrast — green on green or blue on green will disappear.
 - Don't apply the secondary palette (pink, purple, mascot illustration colors) to UI chrome; those colors live only inside character art.

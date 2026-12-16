@@ -77,8 +77,8 @@ export function InstallApp() {
           <h2 className="font-codingo-sans text-[15px] font-bold leading-[1.3] text-charcoal">Install the app</h2>
           <p className="font-codingo-sans text-[13px] font-medium leading-[1.4] text-pencil-gray">
             {installed
-              ? "Installed — launch Codingo from your home screen, works offline."
-              : "Add Codingo to your home screen for one-tap lessons and offline mode."}
+              ? "Installed — launch CodeiishLabs from your home screen, works offline."
+              : "Add CodeiishLabs to your home screen for one-tap lessons and offline mode."}
           </p>
         </div>
       </div>

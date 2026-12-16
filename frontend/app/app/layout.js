@@ -7,13 +7,16 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { ProgressHydrator } from "@/components/progress/ProgressHydrator";
 
 export const metadata = {
-  title: { absolute: "App — Codingo" },
+  title: { absolute: "App — CodeiishLabs" },
   robots: { index: false, follow: false },
 };
+
+export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }) {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
+  if (user.mustChangePassword) redirect("/change-password");
   if (!user.onboardingCompleted) redirect("/onboarding");
 
   return (
@@ -21,7 +24,7 @@ export default async function AppLayout({ children }) {
       <ProgressHydrator user={user} userId={user?._id ?? user?.id} />
       <Sidebar user={user} />
       {/* Desktop offset for fixed sidebar */}
-      <div className="flex min-h-screen flex-col md:pl-[280px]">
+      <div className="app-shell-offset flex min-h-screen flex-col md:pl-[280px]">
         {/* Mobile top bar — logo + streak/XP/level pills (icon-only) */}
         <header className="sticky top-0 z-30 flex h-[56px] items-center justify-between border-b-2 border-faded-gray bg-paper-white px-3 sm:px-4 md:hidden">
           <BrandLogo href="/app" size={28} wordmarkSize="text-[20px]" />

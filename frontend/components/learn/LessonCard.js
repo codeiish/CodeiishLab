@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Lock, Check, Play, RotateCcw, Code2, Layers, GraduationCap, Rocket, Trophy, Clock } from "lucide-react";
+import { Lock, Check, Play, RotateCcw, Code2, Layers, GraduationCap, Rocket, Trophy, Clock, CreditCard } from "lucide-react";
 
 const ICONS = {
   variables: Code2,
@@ -21,8 +21,9 @@ function getIcon(title) {
   return Code2;
 }
 
-export function LessonCard({ lesson, status, draft, index, totalInUnit, unitTitle }) {
+export function LessonCard({ lesson, status, draft, index, totalInUnit, unitTitle, priceToman }) {
   const isLocked = status === "locked";
+  const isPaywalled = status === "paywalled";
   const isCompleted = status === "completed";
   const isAvailable = status === "available";
   const hasDraft = !!draft && draft.idx > 0;
@@ -32,6 +33,7 @@ export function LessonCard({ lesson, status, draft, index, totalInUnit, unitTitl
   const Icon = getIcon(lesson.title);
   const href = isLocked ? "#" : `/app/learn/${String(lesson._id)}`;
   const lessonNumber = typeof index === "number" ? index + 1 : 1;
+  const priceLabel = typeof priceToman === "number" ? `${priceToman.toLocaleString("en-US")} toman` : "Buy course";
 
   // card styles per status — follows DESIGN.md (Paper White, 12px radius, 2px border)
   const cardBase = "relative flex h-full flex-col overflow-hidden rounded-[16px] border-2 bg-paper-white p-4 transition-all duration-200";
@@ -51,6 +53,20 @@ export function LessonCard({ lesson, status, draft, index, totalInUnit, unitTitl
       <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-[12px] border-2 border-faded-gray bg-faded-gray/15 px-4 py-2.5 font-codingo-sans text-[13px] font-bold text-pencil-gray">
         <Lock className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
         Locked
+      </span>
+    );
+  } else if (isPaywalled) {
+    cardStyle = "border-[#ff9600]/50 bg-[#fff4e6]/60 hover:border-[#ff9600] hover:shadow-[0_4px_0_#e8590c] hover:-translate-y-[1px]";
+    badge = (
+      <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#ff9600] bg-[#fff4e6]/15 px-2.5 py-1 font-codingo-sans text-[10px] font-black uppercase tracking-[0.05em] text-[#ff9600]">
+        <CreditCard className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+        Premium
+      </span>
+    );
+    cta = (
+      <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-[12px] border-2 border-[#ff9600] bg-[#ff9600] px-4 py-2.5 font-codingo-sans text-[13px] font-bold text-paper-white shadow-[0_3px_0_#e8590c]">
+        <CreditCard className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+        {priceLabel}
       </span>
     );
   } else if (isCompleted) {
@@ -155,6 +171,11 @@ export function LessonCard({ lesson, status, draft, index, totalInUnit, unitTitl
         <div className="mt-3 flex items-center gap-1.5 rounded-[10px] border-2 border-faded-gray/30 bg-faded-gray/10 px-2.5 py-1.5">
           <Lock className="h-3.5 w-3.5 text-pencil-gray" strokeWidth={2} aria-hidden="true" />
           <span className="font-codingo-sans text-[11px] font-bold leading-none text-pencil-gray">Complete previous to unlock</span>
+        </div>
+      ) : isPaywalled ? (
+        <div className="mt-3 flex items-center gap-1.5 rounded-[10px] border-2 border-[#ff9600]/30 bg-[#fff4e6]/10 px-2.5 py-1.5">
+          <CreditCard className="h-3.5 w-3.5 text-[#ff9600]" strokeWidth={2} aria-hidden="true" />
+          <span className="font-codingo-sans text-[11px] font-bold leading-none text-[#ff9600]">Buy this course to unlock</span>
         </div>
       ) : (
         <div className="mt-3">

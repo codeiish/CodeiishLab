@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { z } from "zod";
 import rateLimit from "express-rate-limit";
 import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
@@ -54,6 +55,10 @@ function toPublicUser(doc: {
   dailyXp?: number;
   dailyXpDate?: string | null;
   freezes?: number;
+  isAdmin?: boolean;
+  role?: string;
+  mustChangePassword?: boolean;
+  purchasedCourses?: unknown[];
 }) {
   return {
     id: String(doc._id),
@@ -82,6 +87,10 @@ function toPublicUser(doc: {
     dailyXp: doc.dailyXp ?? 0,
     dailyXpDate: doc.dailyXpDate ?? null,
     freezes: doc.freezes ?? 0,
+    isAdmin: Boolean(doc.isAdmin),
+    role: doc.role ?? "learner",
+    mustChangePassword: Boolean(doc.mustChangePassword),
+    purchasedCourses: (doc.purchasedCourses ?? []).map((id) => String(id)),
     // True while the user still holds an auto-generated `google_user_*` name —
     // the onboarding wizard asks them to pick a real username in that case.
     needsUsername: doc.username.startsWith(TEMP_USERNAME_PREFIX),
@@ -175,6 +184,7 @@ router.post("/login", authLimiter, async (req, res) => {
 // POST /api/auth/logout
 router.post("/logout", (req, res) => {
   res.clearCookie(cookieName, clearCookieOptions());
+  res.clearCookie("codingo_token", clearCookieOptions());
   return res.json({ message: "Logged out." });
 });
 
@@ -248,6 +258,28 @@ router.patch("/onboarding", requireAuth, async (req, res) => {
   const updated = await User.findByIdAndUpdate(userId, update, { new: true, runValidators: true }).lean();
   if (!updated) return res.status(404).json({ message: "User not found." });
   return res.json({ message: "Onboarding completed.", user: toPublicUser(updated) });
+});
+
+const changePasswordSchema = z.object({
+  newPassword: z.string().min(6, "At least 6 characters.").max(128),
+});
+
+// PATCH /api/auth/change-password — self-service; also clears a pending
+// admin-forced reset (mustChangePassword) so the gate on the frontend lifts.
+router.patch("/change-password", requireAuth, async (req, res) => {
+  const parsed = changePasswordSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ message: parsed.error.issues[0]?.message ?? "Invalid password." });
+  }
+  const userId = (req as unknown as { userId: string }).userId;
+  const hashed = await bcrypt.hash(parsed.data.newPassword, 10);
+  const updated = await User.findByIdAndUpdate(
+    userId,
+    { password: hashed, mustChangePassword: false },
+    { new: true },
+  ).lean();
+  if (!updated) return res.status(404).json({ message: "User not found." });
+  return res.json({ message: "Password updated.", user: toPublicUser(updated) });
 });
 
 // POST /api/auth/google — Google Identity Services credential (ID token) flow.

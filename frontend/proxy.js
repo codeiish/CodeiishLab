@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
    Fast cookie-existence check at the edge; server layouts
    do the real JWT verification via backend /api/auth/me. */
 export default function proxy(req) {
-  const token = req.cookies.get("codingo_token")?.value;
+  const token = req.cookies.get("codeiishlabs_token")?.value;
   const isAuthed = Boolean(token);
   const { pathname } = req.nextUrl;
 

@@ -16,19 +16,24 @@
    ================================================================ */
 
 @theme {
-  /* ---- Colors (design.md Tokens — Colors) ---- */
-  --color-eager-green: #58cc02;
-  --color-storybook-green: #d7ffb8;
-  --color-spark-blue: #1cb0f6;
-  --color-fresh-leaf: #a5ed6e;
-  --color-night-ink: #000437;
-  --color-paper-white: #ffffff;
-  --color-charcoal: #4b4b4b;
-  --color-pencil-gray: #777777;
-  --color-faded-gray: #afafaf;
-  --color-deep-leaf: #58a700;
-  --color-forest: #3d9100;
-  --color-pale-sky: #bbe7fc;
+  /* ---- Colors — CodeiishLabs black/orange theme ----
+     Same token NAMES as the original design (so every existing
+     `bg-eager-green` / `text-charcoal` / etc. class across the app
+     repaints automatically); the hex VALUES are now the black/orange
+     brand palette instead of Duolingo's green. */
+  --color-eager-green: #ff6a00; /* primary CTA fill — brand orange */
+  --color-storybook-green: #3a1a08; /* dark ember tint (correct-answer panels, selection bg) */
+  --color-spark-blue: #ffb347; /* links + secondary CTA — amber */
+  --color-fresh-leaf: #ff9a3c; /* lighter accent orange */
+  --color-night-ink: #050505; /* near-black ink */
+  --color-paper-white: #0a0a0a; /* page canvas — near black */
+  --color-charcoal: #ededed; /* workhorse text — near white on black */
+  --color-pencil-gray: #a3a3a3; /* muted text */
+  --color-faded-gray: #333333; /* borders */
+  --color-deep-leaf: #cc5500; /* pressed/hover state of primary */
+  --color-forest: #7a3300; /* darkest orange — button bottom press-edge */
+  --color-pale-sky: #2b1708; /* dark amber chip bg */
+  --color-ember-orange: #ff6a00; /* alias used by BrandLogo wordmark */
 
   /* ---- Type scale (design.md Type Scale) ---- */
   --text-caption: 13px;
@@ -108,25 +113,25 @@
 }
 
 :root {
-  /* ---- shadcn/ui variables, LIGHT default per design.md ---- */
-  --background: #ffffff; /* Paper White page canvas */
-  --foreground: #4b4b4b; /* Charcoal workhorse text */
-  --card: #ffffff;
-  --card-foreground: #4b4b4b;
-  --popover: #ffffff;
-  --popover-foreground: #4b4b4b;
-  --primary: #58cc02; /* Eager Green CTA fill */
-  --primary-foreground: #ffffff;
-  --secondary: #d7ffb8; /* Storybook Green tint */
-  --secondary-foreground: #4b4b4b;
-  --muted: #f4f4f4; /* neutral surface for overlays/skeletons */
-  --muted-foreground: #777777; /* Pencil Gray */
-  --accent: #d7ffb8;
-  --accent-foreground: #4b4b4b;
+  /* ---- shadcn/ui variables — CodeiishLabs black/orange theme ---- */
+  --background: #0a0a0a; /* near-black page canvas */
+  --foreground: #ededed; /* near-white workhorse text */
+  --card: #141414;
+  --card-foreground: #ededed;
+  --popover: #141414;
+  --popover-foreground: #ededed;
+  --primary: #ff6a00; /* brand orange CTA fill */
+  --primary-foreground: #0a0a0a;
+  --secondary: #2b1708; /* dark amber tint */
+  --secondary-foreground: #ededed;
+  --muted: #1a1a1a; /* neutral surface for overlays/skeletons */
+  --muted-foreground: #a3a3a3;
+  --accent: #2b1708;
+  --accent-foreground: #ededed;
   --destructive: #e5484d;
-  --border: #afafaf; /* Faded Gray */
-  --input: #afafaf;
-  --ring: #1cb0f6; /* Spark Blue focus ring */
+  --border: #333333;
+  --input: #333333;
+  --ring: #ffb347; /* amber focus ring */
   --radius: 0.75rem; /* 12px */
 
   /* ---- Layout (design.md Layout) ---- */
@@ -159,27 +164,27 @@
   --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark theme: same structure, values TBD (design.md is light-only
-   for now). Keeping the block means no refactor when dark ships. */
+/* CodeiishLabs ships one theme only (black/orange) — `.dark` mirrors
+   `:root` so nothing regresses if a component ever toggles it. */
 .dark {
-  --background: #ffffff;
-  --foreground: #4b4b4b;
-  --card: #ffffff;
-  --card-foreground: #4b4b4b;
-  --popover: #ffffff;
-  --popover-foreground: #4b4b4b;
-  --primary: #58cc02;
-  --primary-foreground: #ffffff;
-  --secondary: #d7ffb8;
-  --secondary-foreground: #4b4b4b;
-  --muted: #f4f4f4;
-  --muted-foreground: #777777;
-  --accent: #d7ffb8;
-  --accent-foreground: #4b4b4b;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #141414;
+  --card-foreground: #ededed;
+  --popover: #141414;
+  --popover-foreground: #ededed;
+  --primary: #ff6a00;
+  --primary-foreground: #0a0a0a;
+  --secondary: #2b1708;
+  --secondary-foreground: #ededed;
+  --muted: #1a1a1a;
+  --muted-foreground: #a3a3a3;
+  --accent: #2b1708;
+  --accent-foreground: #ededed;
   --destructive: #e5484d;
-  --border: #afafaf;
-  --input: #afafaf;
-  --ring: #1cb0f6;
+  --border: #333333;
+  --input: #333333;
+  --ring: #ffb347;
   --radius: 0.75rem;
 }
 
@@ -442,5 +447,24 @@
   }
   .hero-reveal {
     opacity: 1 !important;
+  }
+}
+
+/* RTL (Persian) layout — flips the fixed desktop sidebar and its content
+   offset. Everything else relies on logical Tailwind utilities or simply
+   reads fine mirrored (icons aside), so this stays intentionally small. */
+html[dir="rtl"] .app-shell-offset {
+  padding-left: 0;
+  padding-right: 280px;
+}
+html[dir="rtl"] .app-sidebar {
+  left: auto;
+  right: 0;
+  border-right-width: 0;
+  border-left-width: 2px;
+}
+@media (max-width: 767px) {
+  html[dir="rtl"] .app-shell-offset {
+    padding-right: 0;
   }
 }

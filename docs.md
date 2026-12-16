@@ -1,6 +1,6 @@
-# Codingo — Documentation
+# CodeiishLabs — Documentation
 
-> **Project:** Codingo — a free, Duolingo-style web app for learning programming
+> **Project:** CodeiishLabs — a free, Duolingo-style web app for learning programming
 > **Domain:** codingo.synax.me
 > **Version:** 1.1
 > **Owner:** Ayush — [github.com/user-synax](https://github.com/user-synax)
@@ -33,11 +33,11 @@
 
 ## 2. Project Overview
 
-Codingo teaches programming through short, gamified lessons inspired by Duolingo:
+CodeiishLabs teaches programming through short, gamified lessons inspired by Duolingo:
 
 - **Bite-sized lessons** — 2–5 minutes each, 5–8 exercises per lesson
 - **Real code in the browser** — JavaScript runs sandboxed in a Web Worker; Python via Pyodide is lazy-load planned
-- **Gamification** — XP, levels, streaks (Asia/Kolkata), daily goals, hearts, Codingo Cash (CC), badges
+- **Gamification** — XP, levels, streaks (Asia/Kolkata), daily goals, hearts, CodeiishLabs Cash (CC), badges
 - **Community per lesson** — threaded Q&A with upvotes, accepted answers, reporting, and live SSE updates
 - **AI first responder** — hint-first tutor (Groq primary, OpenRouter fallback), Hinglish-aware, 20/day budget, cached
 - **Offline-first progress** — IndexedDB caches every save; pending queue syncs when back online; lesson drafts resume where you left
@@ -255,7 +255,7 @@ Navbar (sticky, logo, nav links, auth buttons, hamburger → `MobileMenu` Sheet)
 |---|---|---|
 | `api.js` | `lib/api.js` | `API_BASE` (server: `BACKEND_URL` else `NEXT_PUBLIC_API_URL` else `localhost:4000`; browser: `""`), `apiFetch({timeoutMs 30s, AbortSignal, FormData aware})`, helpers: `registerUser`, `loginUser`, `fetchMe`, `logoutUser`, `googleSignIn`, `patchOnboarding`, `fetchCourses`, `fetchLesson`, `fetchProgressMe`, `saveProgress`, `fetchThreads`, `createThread`, `fetchThread`, `createReply`, `upvoteThread/Reply`, `acceptReply`, `reportContent`, `threadsStreamUrl`, `askAi`, `aiStatus`, `updateMe`, `uploadAvatarFile`, `fetchPublicProfile`, `fetchLeaderboard` |
 | `auth.js` | `lib/auth.js` | `getCurrentUser()` — `cookies().toString()` → `GET /api/auth/me` `no-store` |
-| `site.js` | `lib/site.js` | `siteUrl()` normalization, `SITE_NAME ("Codingo")`, `SITE_TAGLINE`, `SITE_DESCRIPTION`, `OG_IMAGE` |
+| `site.js` | `lib/site.js` | `siteUrl()` normalization, `SITE_NAME ("CodeiishLabs")`, `SITE_TAGLINE`, `SITE_DESCRIPTION`, `OG_IMAGE` |
 | `level.js` | `lib/level.js` | `getLevelForXp(xp)` thresholds 0/100/250/450/700 then +150, `getXpForLevel`, `getXpProgress` |
 | `badges.js` | `lib/badges.js` | `BADGE_DEFS` (first_lesson, five_lessons, perfect, streak_3, streak_7/week warrior, night_owl) |
 | `countries.js` | `lib/countries.js` | 230+ entries, `DEFAULT_COUNTRY = IN` |
@@ -373,7 +373,7 @@ All Mongoose, `mongoose.models.X ?? mongoose.model`. Indexes noted matter for pr
 | `countryCode` | String | `null` | ISO alpha-2 |
 | `language` | String | `null` | `"javascript"` |
 | `onboardingCompleted` | Boolean | `false` | gate |
-| `cc` | Number | `50` | Codingo Cash |
+| `cc` | Number | `50` | CodeiishLabs Cash |
 | `hearts` | Number | `3` | 0..3 |
 | `heartsUpdatedAt` | Date | `null` | regen epoch |
 | `dailyGoalXp` | Number | `50` | 10..200 |
@@ -406,7 +406,7 @@ All Mongoose, `mongoose.models.X ?? mongoose.model`. Indexes noted matter for pr
 
 **Thread** — `lessonId? ref Lesson`, `authorId* ref User`, `title 5–120`, `body 10–2000`, `votes 0` + `upvotedBy [ObjectId]`, `replyCount 0`, `acceptedReplyId? ref Reply`.
 
-**Reply** — `threadId* ref Thread`, `authorId* ref User`, `body 1–2000`, `votes 0` + `upvotedBy`, `isAccepted false`, `isAi false` (true only for Codingo AI first reply).
+**Reply** — `threadId* ref Thread`, `authorId* ref User`, `body 1–2000`, `votes 0` + `upvotedBy`, `isAccepted false`, `isAi false` (true only for CodeiishLabs AI first reply).
 
 **Report** — `targetType thread|reply`, `targetId ObjectId`, `reporterId* ref User`, `reason 5–500`.
 
@@ -513,7 +513,7 @@ The Python course is authored as data in `backend/src/seed/courses/pythonFromZer
 - `dailyGoalXp` per user (default 50, range 10..200, UI snaps 20/30/50/80/100). `PATCH /api/economy/daily-goal`.
 - `dailyXp` + `dailyXpDate YYYY-MM-DD` tracked in user tz; resets view when day flips; `POST /api/progress` increments `dailyXp` on first completion for that day; `GET /api/economy/me` returns `dailyXp`, `dailyProgress (min 1, dailyXp/goal)`, `dailyGoalCompleted`.
 
-**Codingo Cash (CC) & Hearts & Freezes**
+**CodeiishLabs Cash (CC) & Hearts & Freezes**
 
 - `cc` (default 50) — earned `CC_PER_LESSON 5 + CC_PERFECT_BONUS 10` on first completion; spent on hearts/freezes.
 - `hearts` cap `3`, regen `4h` per heart (`HEART_REGEN_MS 14400000`), `heartsUpdatedAt` epoch; `calcHeartsState` / `applyHeartsRegen` passive calc (checked on `GET /me`, `POST /progress`, `GET /economy/me`, `POST hearts/consume|refill`).
@@ -775,7 +775,7 @@ Open a lesson, answer a couple exercises, close the tab mid-lesson → reload �
 - Second language after JS (Python runner stubbed; Pyodide lazy-load planned)
 - LLM model choice (Groq `gpt-oss-20b` primary; OpenRouter `llama-3.3-70b:free` fallback)
 - Shared solutions after completion vs immediate
-- “Codingo” store name collision if ever shipped to app stores
+- “CodeiishLabs” store name collision if ever shipped to app stores
 - Weekly leagues / study groups / push reminders (post-MVP)
 
 ---

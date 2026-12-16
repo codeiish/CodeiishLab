@@ -11,6 +11,8 @@ import {
   SheetTitle,
   SheetClose,
 } from "@/components/ui/sheet";
+import { LanguageToggle } from "@/components/i18n/LanguageToggle";
+import { useLocale } from "@/lib/i18n/LocaleContext";
 
 /* Mobile menu: hamburger trigger + shadcn Sheet. Client-only so
    the Navbar itself can stay a server component. Panel motion
@@ -18,6 +20,7 @@ import {
 
 export function MobileMenu({ links }) {
   const [open, setOpen] = useState(false);
+  const { t } = useLocale();
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -47,7 +50,7 @@ export function MobileMenu({ links }) {
           <SheetTitle>
             <span className="inline-flex items-center gap-2">
               <BrandMark size={24} />
-              Codingo
+              CodeiishLabs
             </span>
           </SheetTitle>
           <nav aria-label="Mobile" className="flex flex-col gap-5">
@@ -62,15 +65,16 @@ export function MobileMenu({ links }) {
               </SheetClose>
             ))}
           </nav>
+          <LanguageToggle className="self-start" />
           <div className="flex flex-col gap-3">
             <SheetClose asChild>
               <Button variant="outline" href="/login" className="w-full">
-                Log in
+                {t("nav.login")}
               </Button>
             </SheetClose>
             <SheetClose asChild>
               <Button variant="primary" href="/signup" className="w-full">
-                Get started
+                {t("nav.getStarted")}
               </Button>
             </SheetClose>
           </div>

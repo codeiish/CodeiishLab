@@ -39,12 +39,12 @@ import { SITE_NAME, SITE_TAGLINE, siteUrl } from "@/lib/site";
 export const metadata = {
   title: "Documentation",
   description:
-    "Everything about Codingo — architecture, learning path, gamification, community, AI helper, API, data models, setup and roadmap. A free, Duolingo-style way to learn code.",
+    "Everything about CodeiishLabs — architecture, learning path, gamification, community, AI helper, API, data models, setup and roadmap. A free, Duolingo-style way to learn code.",
   alternates: { canonical: "/docs" },
   openGraph: {
     title: `Documentation | ${SITE_NAME}`,
     description:
-      "The complete guide to Codingo — how lessons, XP, streaks and the AI helper work, plus the full tech stack and API reference.",
+      "The complete guide to CodeiishLabs — how lessons, XP, streaks and the AI helper work, plus the full tech stack and API reference.",
     url: `${siteUrl()}/docs`,
     siteName: SITE_NAME,
     type: "article",
@@ -143,7 +143,7 @@ export default function DocsPage() {
               Back to app
             </Link>
             <a
-              href="https://github.com/user-synax/codingo"
+              href="https://github.com/codeiish"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-[12px] border-2 border-charcoal bg-charcoal px-4 py-2 font-codingo-sans text-[13px] font-bold leading-none text-paper-white hover:brightness-110"
@@ -166,7 +166,7 @@ export default function DocsPage() {
                 <Badge tone="gray">Next.js 16 · Bun · MongoDB</Badge>
               </div>
               <h1 className="mt-4 font-feather text-[38px] font-black leading-[0.95] tracking-[-0.03em] text-eager-green sm:text-[48px]">
-                Codingo docs
+                CodeiishLabs docs
               </h1>
               <p className="mt-3 max-w-[620px] font-codingo-sans text-[17px] font-medium leading-[1.5] text-pencil-gray">
                 {SITE_TAGLINE} — bite-sized lessons, real code in your browser, and a community that gets you unstuck. This page explains how the product works and how the codebase is put together.
@@ -277,7 +277,7 @@ export default function DocsPage() {
               <Badge tone="green">What it is</Badge>
             </div>
             <p className="mt-3 max-w-none font-codingo-sans text-[15px] font-medium leading-[1.6] text-pencil-gray">
-              Codingo is a <span className="font-bold text-charcoal">free, gamified way to learn programming</span> on the web — modelled on Duolingo’s bite-sized daily habit but for code. A single JavaScript course ships today (30 lessons across 5 units); every exercise runs <span className="font-bold text-charcoal">in your browser</span> so there is no server cost per run.
+              CodeiishLabs is a <span className="font-bold text-charcoal">free, gamified way to learn programming</span> on the web — modelled on Duolingo’s bite-sized daily habit but for code. A single JavaScript course ships today (30 lessons across 5 units); every exercise runs <span className="font-bold text-charcoal">in your browser</span> so there is no server cost per run.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               <Card className="p-4">
@@ -327,7 +327,7 @@ export default function DocsPage() {
                 <div className="min-w-0">
                   <p className="font-codingo-sans text-[14px] font-black text-charcoal">Earn and return</p>
                   <p className="mt-1 font-codingo-sans text-[13px] font-medium leading-[1.5] text-pencil-gray">
-                    First completion mints XP + Codingo Cash and advances your level, streak and badges. Miss a day? A freeze can save you. Leaderboards live at <Kbd>/app/leaderboard</Kbd>, community at <Kbd>/app/community</Kbd>.
+                    First completion mints XP + CodeiishLabs Cash and advances your level, streak and badges. Miss a day? A freeze can save you. Leaderboards live at <Kbd>/app/leaderboard</Kbd>, community at <Kbd>/app/community</Kbd>.
                   </p>
                 </div>
               </div>
@@ -430,7 +430,7 @@ export default function DocsPage() {
               <Card className="p-4">
                 <div className="flex items-center gap-2">
                   <Coins className="h-4 w-4 text-[#ffb700]" strokeWidth={2} aria-hidden="true" />
-                  <h3 className="font-codingo-sans text-[13px] font-black uppercase tracking-[0.05em] text-charcoal">Codingo Cash (CC)</h3>
+                  <h3 className="font-codingo-sans text-[13px] font-black uppercase tracking-[0.05em] text-charcoal">CodeiishLabs Cash (CC)</h3>
                 </div>
                 <p className="mt-2 font-codingo-sans text-[13px] font-medium leading-[1.5] text-pencil-gray">
                   Start with 50. Earn <Kbd>5</Kbd> per completed lesson + <Kbd>10</Kbd> if perfect. Spend on hearts and freezes — the only purchases.
@@ -510,7 +510,7 @@ export default function DocsPage() {
               <Boxes className="h-5 w-5 text-eager-green" strokeWidth={2} aria-hidden="true" /> Architecture
             </h2>
             <p className="mt-2 font-codingo-sans text-[14px] font-medium leading-[1.6] text-pencil-gray">
-              Single repo, two deployables, one database. The browser never talks directly to the backend domain — it talks same-origin to Next.js and Next.js rewrites <Kbd>/api/*</Kbd> to <Kbd>BACKEND_URL</Kbd> so the <Kbd>codingo_token</Kbd> cookie stays first-party.
+              Single repo, two deployables, one database. The browser never talks directly to the backend domain — it talks same-origin to Next.js and Next.js rewrites <Kbd>/api/*</Kbd> to <Kbd>BACKEND_URL</Kbd> so the <Kbd>codeiishlabs_token</Kbd> cookie stays first-party.
             </p>
             <div className="mt-4">
               <CodeBlock
@@ -670,7 +670,7 @@ export default function DocsPage() {
               <div className="grid gap-3 sm:grid-cols-3">
                 <Card className="p-4"><p className="font-codingo-sans text-[12px] font-black uppercase tracking-[0.04em] text-charcoal">Thread · Reply · Report</p><p className="mt-1 font-codingo-sans text-[12px] font-medium leading-[1.5] text-pencil-gray"><Kbd>{"{lessonId?,authorId,title,body, votes, upvotedBy[], replyCount, acceptedReplyId}"}</Kbd> · <Kbd>{"{threadId,authorId,body,isAi,isAccepted}"}</Kbd> · <Kbd>{"{targetType, targetId, reporterId, reason}"}</Kbd></p></Card>
                 <Card className="p-4"><p className="font-codingo-sans text-[12px] font-black uppercase tracking-[0.04em] text-charcoal">AiUsage · AiCache</p><p className="mt-1 font-codingo-sans text-[12px] font-medium leading-[1.5] text-pencil-gray"><Kbd>{"{userId, day YYYY-MM-DD, count}"}</Kbd> per user/day. <Kbd>{"{key sha256, answer, provider, modelName}"}</Kbd> global.</p></Card>
-                <Card className="p-4"><p className="font-codingo-sans text-[12px] font-black uppercase tracking-[0.04em] text-charcoal">Auth guard</p><p className="mt-1 font-codingo-sans text-[12px] font-medium leading-[1.5] text-pencil-gray">Validators in <Kbd>src/validators/auth.ts</Kbd> (Zod) plus inline Zod per route; JWT in <Kbd>codingo_token</Kbd> httpOnly cookie.</p></Card>
+                <Card className="p-4"><p className="font-codingo-sans text-[12px] font-black uppercase tracking-[0.04em] text-charcoal">Auth guard</p><p className="mt-1 font-codingo-sans text-[12px] font-medium leading-[1.5] text-pencil-gray">Validators in <Kbd>src/validators/auth.ts</Kbd> (Zod) plus inline Zod per route; JWT in <Kbd>codeiishlabs_token</Kbd> httpOnly cookie.</p></Card>
               </div>
             </div>
             <div className="mt-3">
@@ -817,7 +817,7 @@ compareOutput(actual, expected) // trim + \\r\\n→\\n
             </h2>
             <div className="mt-3">
               <CodeBlock
-                code={`git clone https://github.com/user-synax/codingo.git
+                code={`git clone https://github.com/codeiish/codeiishlabs.git
 cd codingo
 
 # backend — Bun 1.3.14 needs MONGODB_URI + JWT_SECRET
@@ -893,7 +893,7 @@ bun dev                    # http://localhost:3000`}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <a
-                href="https://github.com/user-synax/codingo"
+                href="https://github.com/codeiish"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-[12px] border-2 border-charcoal bg-charcoal px-4 py-2.5 font-codingo-sans text-[13px] font-black text-paper-white"
@@ -919,7 +919,7 @@ bun dev                    # http://localhost:3000`}
       <footer className="mt-8 border-t-2 border-[#3d9100] bg-eager-green">
         <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p className="font-codingo-sans text-[13px] font-bold leading-[1.4] text-paper-white">
-            Made with care by <span className="font-black">Ayush</span> · <a href="https://github.com/user-synax" target="_blank" rel="noreferrer" className="underline decoration-2 underline-offset-2">user-synax</a>
+            Made with care by <a href="https://github.com/codeiish" target="_blank" rel="noreferrer" className="underline decoration-2 underline-offset-2">CodeiishLabs</a>
           </p>
           <nav className="flex flex-wrap gap-3 font-codingo-sans text-[13px] font-bold text-[#d7ffb8]">
             <Link href="/" className="hover:text-paper-white hover:underline">Home</Link>

@@ -5,7 +5,7 @@ const nextConfig = {
     // session cookie is first-party and visible to both client components and
     // the Next server (which forwards it to the backend). BACKEND_URL is
     // server-only — never exposed to the browser.
-    const backend = process.env.BACKEND_URL ?? "http://localhost:4000";
+    const backend = process.env.BACKEND_URL ?? "http://localhost:4500";
     return [
       {
         source: "/api/:path*",

@@ -1,14 +1,18 @@
 import { AuthCard } from "@/components/auth/AuthCard";
 import { SignupForm } from "@/components/auth/SignupForm";
+import { getServerLocale } from "@/lib/i18n/getServerLocale";
+import { translate } from "@/lib/i18n/translations";
 
 export const metadata = {
-  title: { absolute: "Sign up — Codingo" },
-  description: "Create your Codingo account — free, fun, together.",
+  title: { absolute: "Sign up — CodeiishLabs" },
+  description: "Create your CodeiishLabs account — free, fun, together.",
 };
 
-export default function SignupPage() {
+export default async function SignupPage() {
+  const locale = await getServerLocale();
+  const t = (key) => translate(locale, key);
   return (
-    <AuthCard title="Create account" description="Join Codingo — learn to code free, fun, together.">
+    <AuthCard title={t("auth.signup.title")} description={t("auth.signup.subtitle")}>
       <SignupForm />
     </AuthCard>
   );

@@ -6,7 +6,7 @@
      absolute backend URL (BACKEND_URL, falling back to NEXT_PUBLIC_API_URL). */
 
 const PUBLIC_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:4000";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:4500";
 
 export const API_BASE =
   typeof window === "undefined" ? (process.env.BACKEND_URL ?? PUBLIC_BASE) : "";

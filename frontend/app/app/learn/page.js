@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { API_BASE } from "@/lib/api";
 import { LearnPathClient } from "@/components/learn/LearnPathClient";
+import { getCurrentUser } from "@/lib/auth";
 
 async function getCoursesWithProgress() {
   const cookieStore = await cookies();
@@ -17,8 +18,16 @@ async function getCoursesWithProgress() {
 }
 
 export default async function LearnPage({ searchParams }) {
-  const { courses, progressMap } = await getCoursesWithProgress();
+  const [{ courses, progressMap }, user] = await Promise.all([getCoursesWithProgress(), getCurrentUser()]);
   const sp = searchParams ? await searchParams : {};
   const activeId = sp?.course ? String(sp.course) : null;
-  return <LearnPathClient courses={courses} initialProgressMap={progressMap} activeCourseId={activeId} />;
+  return (
+    <LearnPathClient
+      courses={courses}
+      initialProgressMap={progressMap}
+      activeCourseId={activeId}
+      purchasedCourses={user?.purchasedCourses ?? []}
+      isAdmin={Boolean(user?.isAdmin)}
+    />
+  );
 }

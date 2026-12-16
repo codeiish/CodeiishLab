@@ -5,6 +5,8 @@ export interface ILesson extends Document {
   unitId: mongoose.Types.ObjectId;
   title: string;
   description?: string;
+  titleFa?: string;
+  descriptionFa?: string;
   order: number;
   xpReward: number;
   createdAt: Date;
@@ -16,6 +18,8 @@ const LessonSchema = new Schema<ILesson>(
     unitId: { type: Schema.Types.ObjectId, ref: "Unit", required: true, index: true },
     title: { type: String, required: true, trim: true },
     description: { type: String, default: "" },
+    titleFa: { type: String, trim: true },
+    descriptionFa: { type: String, trim: true },
     order: { type: Number, required: true, default: 0 },
     xpReward: { type: Number, required: true, default: 10 },
   },

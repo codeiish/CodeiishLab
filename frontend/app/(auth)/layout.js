@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
    Logged-in users are sent straight to the app. */
 export default async function AuthLayout({ children }) {
   const user = await getCurrentUser();
-  if (user) redirect("/app");
+  if (user) redirect(user.onboardingCompleted ? "/app" : "/onboarding");
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-paper-white px-4 py-12 sm:py-16">

@@ -9,12 +9,15 @@ import { UserAvatar } from "@/components/app/UserAvatar";
 import { getXpProgress } from "@/lib/level";
 import { useProgressStore } from "@/stores/progressStore";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { useLocale } from "@/lib/i18n/LocaleContext";
+import { LanguageToggle } from "@/components/i18n/LanguageToggle";
 
 /* Primary tabs shown directly in the bottom bar (icon-only, no labels).
    Menu sheet holds the full list with labels. */
-const PRIMARY = [
+function primaryItems(t) {
+  return [
   {
-    label: "Home",
+    label: t("app.nav.home"),
     href: "/app",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -24,7 +27,7 @@ const PRIMARY = [
     ),
   },
   {
-    label: "Learn",
+    label: t("app.nav.learn"),
     href: "/app/learn",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -34,7 +37,7 @@ const PRIMARY = [
     ),
   },
   {
-    label: "Community",
+    label: t("app.nav.community"),
     href: "/app/community",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -46,7 +49,7 @@ const PRIMARY = [
     ),
   },
   {
-    label: "Board",
+    label: t("app.nav.board"),
     href: "/app/leaderboard",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -59,12 +62,14 @@ const PRIMARY = [
       </svg>
     ),
   },
-];
+  ];
+}
 
-const ALL = [
-  ...PRIMARY,
+function allItems(t) {
+  return [
+  ...primaryItems(t),
   {
-    label: "Profile",
+    label: t("app.nav.profile"),
     href: "/app/profile",
     icon: (active) => (
       <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -73,7 +78,8 @@ const ALL = [
       </svg>
     ),
   },
-];
+  ];
+}
 
 function isActive(pathname, href) {
   if (href === "/app") return pathname === "/app";
@@ -85,6 +91,20 @@ export function BottomNav({ user }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(null);
+  const { t } = useLocale();
+  const PRIMARY = primaryItems(t);
+  const ALL = allItems(t);
+  if (user?.isAdmin) {
+    ALL.push({
+      label: t("app.nav.admin"),
+      href: "/admin",
+      icon: (active) => (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" />
+        </svg>
+      ),
+    });
+  }
 
   // Prefetch all tabs immediately so switching is instant
   useEffect(() => {
@@ -156,7 +176,7 @@ export function BottomNav({ user }) {
         {/* Menu button — icon only, opens bottom sheet */}
         <button
           type="button"
-          aria-label="Open menu"
+          aria-label={t("app.menu.openMenu")}
           aria-expanded={open}
           aria-haspopup="dialog"
           onClick={() => setOpen(true)}
@@ -176,7 +196,7 @@ export function BottomNav({ user }) {
           </div>
 
           <div className="flex max-h-[84vh] flex-col overflow-y-auto px-5 pb-8 pt-4">
-            <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+            <SheetTitle className="sr-only">{t("app.menu.title")}</SheetTitle>
 
             {/* Header — logo (close is handled by SheetContent's single X) */}
             <div className="flex items-center justify-start pr-10">
@@ -194,10 +214,10 @@ export function BottomNav({ user }) {
                       {user.xp ?? 0} XP
                     </span>
                     <span className="inline-flex items-center rounded-full bg-charcoal px-2 py-0.5 font-codingo-sans text-[11px] font-black leading-none text-paper-white">
-                      Lv {xpInfo?.level ?? user.level ?? 1}
+                      {t("app.levelShort")} {xpInfo?.level ?? user.level ?? 1}
                     </span>
                     <span className="inline-flex items-center rounded-full bg-[#fff4e6] px-2 py-0.5 font-codingo-sans text-[11px] font-black leading-none text-[#b91c1c]">
-                      {user.streak?.count ?? 0}d streak
+                      {user.streak?.count ?? 0} {t("app.streakShort")}
                     </span>
                   </div>
                 </div>
@@ -259,7 +279,7 @@ export function BottomNav({ user }) {
                   <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 9 15a1.65 1.65 0 0 0-1-1.51V13a1.65 1.65 0 0 0 1-1.51 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 13 7.27a1.65 1.65 0 0 0 1-1.51V5a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.49.14 1.02 0 1.51V15Z" />
                 </svg>
-                Settings
+                {t("app.nav.settings")}
               </Link>
               <button
                 type="button"
@@ -271,12 +291,14 @@ export function BottomNav({ user }) {
                   <polyline points="16 17 21 12 16 7" />
                   <line x1="21" y1="12" x2="9" y2="12" />
                 </svg>
-                Log out
+                {t("nav.logout")}
               </button>
             </div>
 
+            <LanguageToggle className="mx-auto mt-4" />
+
             <p className="mt-4 text-center font-codingo-sans text-[11px] font-medium leading-[1.3] text-pencil-gray">
-              Tap a tab to switch instantly — prefetch is on
+              {t("app.menu.tapHint")}
             </p>
           </div>
         </SheetContent>

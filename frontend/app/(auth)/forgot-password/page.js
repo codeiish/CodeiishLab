@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const metadata = {
-  title: { absolute: "Forgot password — Codingo" },
+  title: { absolute: "Forgot password — CodeiishLabs" },
   robots: { index: false, follow: false },
 };
 

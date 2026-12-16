@@ -8,7 +8,7 @@ export type JwtPayload = {
 };
 
 const EXPIRES_IN = "7d";
-const COOKIE_NAME = "codingo_token";
+const COOKIE_NAME = "codeiishlabs_token";
 const COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 export function signJwt(payload: JwtPayload): string {
